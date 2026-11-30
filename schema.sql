@@ -2050,15 +2050,6 @@ CREATE TABLE IF NOT EXISTS report_block_rules (
 	PRIMARY KEY (id_rule)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 2026-11-30: crash point = a crash message's first line without the faulting address (lib/logs/data.js crashPoint); the grouped
--- view of crash kinds groups by it.  Backfilled for existing crash messages.
-ALTER TABLE report_messages
-	ADD COLUMN crash_point varchar(128) NULL DEFAULT NULL, ALGORITHM=INSTANT;
-UPDATE report_messages AS m
-	INNER JOIN report_message_kinds AS mk USING (id_msg_kind)
-SET m.crash_point = LEFT(REGEXP_REPLACE(SUBSTRING_INDEX(SUBSTRING(m.formatted_message, 8), '\n', 1), ' (at|to) [0-9a-f]{8} \\(', ' ('), 128)
-WHERE mk.message LIKE 'Crash:%' AND m.formatted_message LIKE 'Crash: %' AND m.crash_point IS NULL;
-
 -- 2026-11-30: per report, the boot module (name + CRC32 of the ELF), the disc image check against PPSSPP's game DB, and whether a
 -- crash was reported with the button.  Sent by newer builds; NULL/'' from older ones (module_name/module_crc were always sent).
 ALTER TABLE report_message_reports

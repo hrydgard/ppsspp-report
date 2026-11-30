@@ -38,7 +38,7 @@ Lists default to `new` + `reoccurring`, so resolved and ignored messages drop ou
 |---|---|
 | `GET /kinds` | Kinds with unresolved messages (or per `status`): id, template, blocked, games. `min_version`: only kinds reported from that version or newer |
 | `GET /kinds/:id` | One kind and its message count |
-| `GET /kinds/:id/groups` | Distinct texts of a kind with games, messages, hits, latest report, `latest_version`; most hits first; 100 per page (`page`, `next`). Crash kinds (`Crash: ...`) are grouped by `crash_point` instead (see below) |
+| `GET /kinds/:id/groups` | Distinct texts of a kind with games, messages, hits, latest report, `latest_version`; most hits first; 100 per page (`page`, `next`). |
 | `GET /kinds/:id/messages` | Full messages, newest first: text, game, status details, hits, first/latest report, `latest_version`, and the 10 most recent versions, platforms, GPUs (with driver string) and CPUs, each with totals. `limit` (default 25, max 100), `next` link for the following page |
 | `GET /messages/:id` | One message with everything, plus the PPSSPP settings of the 3 most recent configs it was reported with |
 | `GET /messages/:id/reports` | The message's individual reports, newest first (see below). `before` cursor, `next` link |
@@ -56,11 +56,6 @@ Filters (`/kinds/:id/groups` and `/kinds/:id/messages`):
 | `status` | `new`, `resolved`, `reoccurring`, `ignored`, `any` |
 | `fixed_version` | only messages resolved/ignored at exactly this version, to check what you closed |
 | `text` | exact message text (messages only); each group's `messages_url` uses it |
-| `crash_point` | crash point (messages only), e.g. `Read Word (PC 0886f1f4)`; crash groups' `messages_url` uses it |
-
-Crashes: nearly every crash text is unique (faulting address, stack), so each message has a `crash_point`: the first line
-without the faulting address, e.g. `Read Word (PC 0886f1f4)` or `CPU Jump (PC 00000000, RA 08f9a308)`. Crash kinds' groups have
-`crash_point`, `first_frame` (module location of the top stack frame, e.g. `pes2010_psp.text+6b1d4`) and `example_text` instead of `text`.
 
 `latest_version` is the highest version that reported the text, so "does it still happen in the newest beta?" needs no message fetch.
 
