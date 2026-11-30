@@ -43,6 +43,22 @@ are accepted but dropped; what's already stored stays visible. Takes effect with
     sudo -u unknown ~unknown/ppsspp-report/tools/kind block 455 808
     sudo -u unknown ~unknown/ppsspp-report/tools/kind unblock 455
 
+## Blocking games (modified games, XMB...)
+
+Block rules drop every report from matching games (outcome `blocked_game` on /stats). Match types: `game` (exact ID like
+`ULUS10537_1.00`), `game_prefix` (`VSHM00000_`), `title` (JS regex, case-insensitive), `module` (the boot module the app reports,
+or a module in a crash's stack trace, e.g. `pes2010_psp`). Scope: `all` (messages and compat), `messages`, `crashes` (only
+kinds starting with "Crash:"). `test` shows what a rule would match; `--ignore-existing` marks the matching games' open
+messages ignored so they leave the /logs lists. Takes effect within a minute:
+
+    sudo -u unknown ~unknown/ppsspp-report/tools/block list
+    sudo -u unknown ~unknown/ppsspp-report/tools/block test module pes2010_psp
+    sudo -u unknown ~unknown/ppsspp-report/tools/block add module pes2010_psp --note "eFootball/PES mods" --ignore-existing
+    sudo -u unknown ~unknown/ppsspp-report/tools/block add game_prefix VSHM00000_ crashes
+    sudo -u unknown ~unknown/ppsspp-report/tools/block remove 3
+
+Also `GET /api/v1/block-rules`, `POST /api/v1/block-rules` (with the API secret; API.md).
+
 Messages from PPSSPP older than `settings.min_version_value` (now 12000000 = v1.20.0) are dropped the same way, for compat
 reports too: `UPDATE settings SET min_version_value=...` in the ppsspp_report DB (picked up within 30 minutes).
 

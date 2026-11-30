@@ -38,11 +38,12 @@ Lists default to `new` + `reoccurring`, so resolved and ignored messages drop ou
 |---|---|
 | `GET /kinds` | Kinds with unresolved messages (or per `status`): id, template, blocked, games. `min_version`: only kinds reported from that version or newer |
 | `GET /kinds/:id` | One kind and its message count |
-| `GET /kinds/:id/groups` | Distinct texts of a kind with games, messages, hits, latest report, `latest_version`; most hits first; 100 per page (`page`, `next`) |
+| `GET /kinds/:id/groups` | Distinct texts of a kind with games, messages, hits, latest report, `latest_version`; most hits first; 100 per page (`page`, `next`). Crash kinds (`Crash: ...`) are grouped by `crash_point` instead (see below) |
 | `GET /kinds/:id/messages` | Full messages, newest first: text, game, status details, hits, first/latest report, `latest_version`, and the 10 most recent versions, platforms, GPUs (with driver string) and CPUs, each with totals. `limit` (default 25, max 100), `next` link for the following page |
 | `GET /messages/:id` | One message with everything, plus the PPSSPP settings of the 3 most recent configs it was reported with |
 | `GET /messages/:id/reports` | The message's individual reports, newest first (see below). `before` cursor, `next` link |
 | `GET /reports` | The newest individual reports of all messages as they came in, repeats included; each also has `kind`, `game`, `text_start` (first 400 characters) and `status`. Only open (new/reoccurring) messages of kinds that aren't blocked, unless `all=1` |
+| `GET /block-rules` | Game block rules: reports from matching games are dropped. `id`, `match`, `pattern`, `scope`, `note`, `hits`, `last_hit` |
 | `GET /stats` | Ingest counters: per hour and outcome, how many reports were stored or dropped and why; `versions`: incoming reports per PPSSPP version, counted before dropping, over 1/7/30 days |
 
 Filters (`/kinds/:id/groups` and `/kinds/:id/messages`):
@@ -55,6 +56,11 @@ Filters (`/kinds/:id/groups` and `/kinds/:id/messages`):
 | `status` | `new`, `resolved`, `reoccurring`, `ignored`, `any` |
 | `fixed_version` | only messages resolved/ignored at exactly this version, to check what you closed |
 | `text` | exact message text (messages only); each group's `messages_url` uses it |
+| `crash_point` | crash point (messages only), e.g. `Read Word (PC 0886f1f4)`; crash groups' `messages_url` uses it |
+
+Crashes: nearly every crash text is unique (faulting address, stack), so each message has a `crash_point`: the first line
+without the faulting address, e.g. `Read Word (PC 0886f1f4)` or `CPU Jump (PC 00000000, RA 08f9a308)`. Crash kinds' groups have
+`crash_point`, `first_frame` (module location of the top stack frame, e.g. `pes2010_psp.text+6b1d4`) and `example_text` instead of `text`.
 
 `latest_version` is the highest version that reported the text, so "does it still happen in the newest beta?" needs no message fetch.
 
@@ -65,7 +71,9 @@ of them). Each has `reported_at`, `version`, `platform`, `gpu`, `cpu`, `settings
 (the ones that differ from PPSSPP's defaults, `{value, default}`; lib/configdefaults.js), and what the app
 sent with it: `seconds_played` (emulated seconds since the game booted; newer builds), `ticks` (emulated CPU cycles, a string),
 `fps`, `vps`, `savestate_used`, `pixel_width`/`pixel_height`, `sdkver`, `module_ver`, `firmware`, `file_type`, `disc_container`,
-`os`, `os_build`, `device_model`. Fields a build doesn't send are `null` or `""`. Same data in HTML: `/logs/message/:id`
+`os`, `os_build`, `device_model`, `module_name` and `module_crc` (boot module and the CRC32 of its ELF, hex; stored since 2026-11-30),
+and from newer builds `disc_size` (bytes), `disc_db` (disc image vs PPSSPP's game DB: `match`, `size_mismatch` = most likely a
+modified game, `unknown_id`, `""` = no disc image) and `crash_manual` (crash reported with the button). Fields a build doesn't send are `null` or `""`. Same data in HTML: `/logs/message/:id`
 (the Hits number on the `/logs` pages links there) and `/logs/all`.
 
 ## Writing
@@ -103,6 +111,14 @@ them). The response then has totals plus `by_kind`. With `messages`, each id get
 
 `{"blocked": true}` drops all new reports of the kind (they're accepted but not stored); `{"blocked": false}` undoes it. Takes
 effect immediately. Already stored messages stay.
+
+### `POST /block-rules`
+
+`{"match": "module", "pattern": "pes2010_psp", "scope": "all", "note": "eFootball/PES mods", "ignore_existing": true}` adds a rule:
+reports from matching games are accepted but dropped (within a minute). `match`: `game` (exact ID), `game_prefix`, `title` (JS regex,
+case-insensitive), `module` (boot module or a module in a crash stack). `scope`: `all` (default; compat reports too), `messages`,
+`crashes`. `dry_run: true` only returns what it would match (games, stored/open messages). `ignore_existing` marks the matching games'
+open messages ignored. `POST /block-rules/:id/delete` removes one.
 
 ## Errors
 

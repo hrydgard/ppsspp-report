@@ -64,7 +64,7 @@ var ReportApp = function() {
            // Save the last minute of ingest counters first (at most 3 seconds).
            const exit = () => process.exit(1);
            setTimeout(exit, 3000).unref();
-           stats.flush().then(exit, exit);
+           Promise.all([stats.flush(), require('./lib/blockrules').flush()]).then(exit, exit);
            return;
         }
         console.log('%s: Node server stopped.', Date(Date.now()) );
