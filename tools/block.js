@@ -4,18 +4,19 @@
 // Run through tools/block, which loads ./config.  See README.server.md.
 //
 //   tools/block list
-//   tools/block test <match> <pattern> [scope]       what a rule would match (games, stored messages); changes nothing
-//   tools/block add <match> <pattern> [scope] [--note "..."] [--ignore-existing]
+//   tools/block test <match> <pattern> [scope] [--keep-real-ids]   what a rule would match (games, stored messages); changes nothing
+//   tools/block add <match> <pattern> [scope] [--keep-real-ids] [--note "..."] [--ignore-existing]
 //   tools/block remove <id>...
 //
 // match: game | game_prefix | title | module      scope: all (default) | messages | crashes
 // --ignore-existing marks the matching games' open messages ignored, so they leave the /logs lists.
+// --keep-real-ids skips games with a real PSP serial (ULUS10597...) unless the report says the disc image is modified.
 
 process.env.BLOCKRULES_NO_AUTOLOAD = '1';
 const pool = require('../lib/db');
 const blockrules = require('../lib/blockrules');
 
-const USAGE = 'usage: tools/block list | test <match> <pattern> [scope] | add <match> <pattern> [scope] [--note "..."] [--ignore-existing] | remove <id>...\n' +
+const USAGE = 'usage: tools/block list | test <match> <pattern> [scope] | add <match> <pattern> [scope] [--keep-real-ids] [--note "..."] [--ignore-existing] | remove <id>...\n' +
 	'  match: ' + blockrules.MATCH_TYPES.join(' | ') + '    scope: ' + blockrules.SCOPES.join(' | ') + ' (default all)';
 
 function printResult(r)
@@ -31,7 +32,7 @@ function printResult(r)
 async function main()
 {
 	const argv = process.argv.slice(2);
-	const flags = { note: '', ignoreExisting: false };
+	const flags = { note: '', ignoreExisting: false, keepRealIds: false };
 	const rest = [];
 	for (let i = 0; i < argv.length; i++)
 	{
@@ -39,6 +40,8 @@ async function main()
 			flags.note = argv[++i] || '';
 		else if (argv[i] === '--ignore-existing')
 			flags.ignoreExisting = true;
+		else if (argv[i] === '--keep-real-ids')
+			flags.keepRealIds = true;
 		else
 			rest.push(argv[i]);
 	}
@@ -51,12 +54,12 @@ async function main()
 			console.log('No block rules.');
 		for (const r of rows)
 			console.log(`#${String(r.id_rule).padEnd(4)} ${r.match_type.padEnd(11)} ${r.scope.padEnd(8)} ${String(r.hits).padStart(7)} hits  ` +
-				`${JSON.stringify(r.pattern)}${r.note ? '  (' + r.note + ')' : ''}${r.last_hit ? '  last ' + r.last_hit.toISOString().substr(0, 16) : ''}`);
+				`${JSON.stringify(r.pattern)}${r.keep_real_ids ? ' keep-real-ids' : ''}${r.note ? '  (' + r.note + ')' : ''}${r.last_hit ? '  last ' + r.last_hit.toISOString().substr(0, 16) : ''}`);
 		return;
 	}
 	if ((command === 'test' || command === 'add') && (args.length === 2 || args.length === 3))
 	{
-		printResult(await blockrules.add({ match: args[0], pattern: args[1], scope: args[2], note: flags.note,
+		printResult(await blockrules.add({ match: args[0], pattern: args[1], scope: args[2], keepRealIds: flags.keepRealIds, note: flags.note,
 			ignoreExisting: flags.ignoreExisting, dryRun: command === 'test' }));
 		if (command === 'add')
 			console.log('Takes effect in the server within a minute.');

@@ -113,7 +113,7 @@ effect immediately. Already stored messages stay.
 reports from matching games are accepted but dropped (within a minute). `match`: `game` (exact ID), `game_prefix`, `title` (JS regex,
 case-insensitive), `module` (boot module or a module in a crash stack). `scope`: `all` (default; compat reports too), `messages`,
 `crashes`. `dry_run: true` only returns what it would match (games, stored/open messages). `ignore_existing` marks the matching games'
-open messages ignored. `POST /block-rules/:id/delete` removes one.
+open messages ignored. `keep_real_ids: true` skips games with a real PSP serial unless the report's `disc_db` is `size_mismatch`. `POST /block-rules/:id/delete` removes one.
 
 ## Errors
 

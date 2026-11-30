@@ -49,11 +49,13 @@ Block rules drop every report from matching games (outcome `blocked_game` on /st
 `ULUS10537_1.00`), `game_prefix` (`VSHM00000_`), `title` (JS regex, case-insensitive), `module` (the boot module the app reports,
 or a module in a crash's stack trace, e.g. `pes2010_psp`). Scope: `all` (messages and compat), `messages`, `crashes` (only
 kinds starting with "Crash:"). `test` shows what a rule would match; `--ignore-existing` marks the matching games' open
-messages ignored so they leave the /logs lists. Takes effect within a minute:
+messages ignored so they leave the /logs lists. `--keep-real-ids` leaves games with a real PSP serial (ULUS10597, NPJH50001...)
+alone unless the report says the disc image doesn't match PPSSPP's game DB (`disc_db` size_mismatch): the original PES 2013/2014
+games share the `pes2010_psp` module with the eFootball mods. Takes effect within a minute:
 
     sudo -u unknown ~unknown/ppsspp-report/tools/block list
     sudo -u unknown ~unknown/ppsspp-report/tools/block test module pes2010_psp
-    sudo -u unknown ~unknown/ppsspp-report/tools/block add module pes2010_psp --note "eFootball/PES mods" --ignore-existing
+    sudo -u unknown ~unknown/ppsspp-report/tools/block add module pes2010_psp --keep-real-ids --note "eFootball/PES mods" --ignore-existing
     sudo -u unknown ~unknown/ppsspp-report/tools/block add game_prefix VSHM00000_ crashes
     sudo -u unknown ~unknown/ppsspp-report/tools/block remove 3
 

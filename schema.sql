@@ -2059,3 +2059,7 @@ ALTER TABLE report_message_reports
 	ADD COLUMN disc_db varchar(16) NULL DEFAULT NULL COMMENT 'match | size_mismatch | unknown_id | empty = no disc image',
 	ADD COLUMN crash_manual tinyint(1) unsigned NULL DEFAULT NULL,
 	ALGORITHM=INSTANT;
+
+-- 2026-11-30: block rules can leave games with a real PSP serial alone (the original PES games that eFootball mods are made from).
+ALTER TABLE report_block_rules
+	ADD COLUMN keep_real_ids tinyint(1) unsigned NOT NULL DEFAULT 0 AFTER scope, ALGORITHM=INSTANT;
