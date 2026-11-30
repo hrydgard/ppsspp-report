@@ -2063,3 +2063,35 @@ ALTER TABLE report_message_reports
 -- 2026-11-30: block rules can leave games with a real PSP serial alone (the original PES games that eFootball mods are made from).
 ALTER TABLE report_block_rules
 	ADD COLUMN keep_real_ids tinyint(1) unsigned NOT NULL DEFAULT 0 AFTER scope, ALGORITHM=INSTANT;
+
+-- 2026-12-01: crash groups (lib/crashes.js): crash messages of a game grouped by crash type + location (module.section+offset of
+-- the top stack frame, or the PC).  report_crash_messages maps each crash message to its group.  Fill with tools/crashes backfill.
+CREATE TABLE IF NOT EXISTS report_crash_groups (
+	id_crash int(10) unsigned NOT NULL AUTO_INCREMENT,
+	id_game char(18) CHARACTER SET latin1 NOT NULL,
+	crash_type varchar(48) NOT NULL,
+	location varchar(128) NOT NULL,
+	status enum('new', 'resolved', 'reoccurring', 'ignored') CHARACTER SET ascii NOT NULL DEFAULT 'new',
+	resolved_version varchar(32) NOT NULL DEFAULT '',
+	resolved_version_value int(10) unsigned NOT NULL DEFAULT 0,
+	resolve_note varchar(1024) NOT NULL DEFAULT '',
+	resolved_at datetime NULL DEFAULT NULL,
+	first_report datetime NOT NULL,
+	latest_report datetime NOT NULL,
+	hits int(10) unsigned NOT NULL DEFAULT 0,
+	hits_modified int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Reports whose disc image did not match the game DB.',
+	latest_version varchar(32) NOT NULL DEFAULT '',
+	latest_version_value int(10) unsigned NOT NULL DEFAULT 0,
+	id_msg_latest int(10) unsigned NOT NULL,
+	PRIMARY KEY (id_crash),
+	UNIQUE KEY `game-signature` (id_game, crash_type, location),
+	KEY `status-latest_report` (status, latest_report),
+	KEY `status-hits` (status, hits)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS report_crash_messages (
+	id_msg int(10) unsigned NOT NULL,
+	id_crash int(10) unsigned NOT NULL,
+	PRIMARY KEY (id_msg),
+	KEY `id_crash-id_msg` (id_crash, id_msg)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
