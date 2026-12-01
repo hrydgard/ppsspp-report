@@ -123,6 +123,12 @@ messages get the same status (resolve/ignore change the open ones, reopen the cl
 or newer is skipped (`skipped_seen_in_version`) unless `force`. `dry_run` only reports. A resolved group is reopened
 (`reoccurring`) when it's reported from the fixed version or newer.
 
+### `POST /crashes/:id/note`
+
+`{"note": "Known issue: ... Turn off X in Settings > Graphics."}` sets the note for players on a crash group (max 512 characters;
+`""` clears it). It shows on `/crashes` pages and as `user_note` in the API. Meant to be sent back to PPSSPP when it reports a known
+crash, for display (not wired up yet: the report reply is still `1`).
+
 ### `POST /kinds/:id/block`
 
 `{"blocked": true}` drops all new reports of the kind (they're accepted but not stored); `{"blocked": false}` undoes it. Takes

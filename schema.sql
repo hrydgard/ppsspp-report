@@ -2103,6 +2103,8 @@ TRUNCATE TABLE report_crash_messages;
 TRUNCATE TABLE report_crash_groups;
 ALTER TABLE report_crash_groups
 	ADD COLUMN crash_types varchar(255) NOT NULL DEFAULT '' AFTER crash_type,
+	ADD COLUMN user_note varchar(512) NOT NULL DEFAULT '' COMMENT 'For players: shown in PPSSPP for a known crash (later).' AFTER resolved_at,
+	ADD COLUMN user_note_at datetime NULL DEFAULT NULL AFTER user_note,
 	DROP INDEX `game-signature`,
 	ADD UNIQUE KEY `game-location` (id_game, location),
 	ADD INDEX location (location);
