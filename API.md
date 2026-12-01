@@ -71,6 +71,20 @@ and from newer builds `disc_size` (bytes), `disc_db` (disc image vs PPSSPP's gam
 modified game, `unknown_id`, `""` = no disc image) and `crash_manual` (crash reported with the button). Fields a build doesn't send are `null` or `""`. Same data in HTML: `/logs/message/:id`
 (the Hits number on the `/logs` pages links there) and `/logs/all`.
 
+### Crash groups
+
+Crash messages ("Crash: ..." kinds) of a game are grouped by crash type (`Read Word`, `CPU Jump`, `break instruction`...) and
+location: `module.section+offset` of the top stack frame that names a module (e.g. `pes2010_psp.text+45a4c`; the same wherever the
+game was loaded), else `pc:<PC>` (`ra:<RA>` for jumps to a bad address). Stack texts that differ further down are one group.
+
+- `GET /crashes`: groups, newest report first. `status` (`open` = new + reoccurring, default; `new`, `resolved`, `reoccurring`,
+  `ignored`, `any`), `min_version` (latest report from that version or newer), `real_ids=1` (only real PSP serials like ULUS10537,
+  not mods with made-up IDs), `unmodified=1` (leave out groups whose every report came from a modified disc image), `game`,
+  `location` (+ `type`: one crash point in every game), `order=hits`, `limit`, `page`. Each has `hits`, `hits_modified_disc`,
+  `messages` (distinct texts), `other_games` (same type + location), `first_report`, `latest_report`, `latest_version`.
+- `GET /crashes/:id`: one group with `message_list` (its texts, most hits first).
+- HTML: `/crashes` (the Crashes tab) and `/crashes/:id` (texts, the same crash point in other games, the individual reports).
+
 ## Writing
 
 Both endpoints need `Authorization: Bearer <secret>` (one shared secret; ask the server owner), over https, in a POST with a JSON
@@ -101,6 +115,13 @@ them). The response then has totals plus `by_kind`. With `messages`, each id get
 
     # Mali-400/450 only, everywhere, won't fix:
     -d '{"action": "ignore", "gpu": "Mali-4", "note": "Mali-400 not supported", "dry_run": true}'
+
+### `POST /crashes/resolve`
+
+`{"crashes": [12, 34], "action": "resolve", "version": "v1.20.5", "note": "..."}`: like `/resolve`, for crash groups. The groups'
+messages get the same status (resolve/ignore change the open ones, reopen the closed ones). A group already reported from `version`
+or newer is skipped (`skipped_seen_in_version`) unless `force`. `dry_run` only reports. A resolved group is reopened
+(`reoccurring`) when it's reported from the fixed version or newer.
 
 ### `POST /kinds/:id/block`
 

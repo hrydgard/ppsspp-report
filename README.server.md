@@ -70,5 +70,10 @@ reports too: `UPDATE settings SET min_version_value=...` in the ppsspp_report DB
   GPU/driver/version details). Documented in `API.md` in this folder; `GET /api/v1` describes itself.
 - The `/logs` pages have Hits, paging (`?before=`), `/logs/kind/<id>/grouped` (by message text) and `?min_version=v1.20.4`
   filters, also on `/logs/kinds`.
+- `/crashes` (Crashes tab): crash messages grouped per game by crash type + crash point (lib/crashes.js, tables
+  report_crash_groups + report_crash_messages, filled as reports come in). Defaults: open groups, real serials only, not only
+  from modified disc images. `sudo -u unknown ~unknown/ppsspp-report/tools/crashes summary` lists the biggest open groups;
+  `tools/crashes backfill` groups crash messages that aren't in a group (safe to rerun). Resolve/ignore groups with
+  `POST /api/v1/crashes/resolve` (API.md).
 - MySQL tuning for this server is in `/etc/mysql/mysql.conf.d/ppsspp-tuning.cnf` (buffer pool, temp table and sort sizes,
   redo log), with the reasons in comments.

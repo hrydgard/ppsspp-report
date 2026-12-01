@@ -2095,3 +2095,6 @@ CREATE TABLE IF NOT EXISTS report_crash_messages (
 	PRIMARY KEY (id_msg),
 	KEY `id_crash-id_msg` (id_crash, id_msg)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2026-12-01: the same crash point in other games (crash group pages).
+ALTER TABLE report_crash_groups ADD INDEX `location-type` (location, crash_type);
