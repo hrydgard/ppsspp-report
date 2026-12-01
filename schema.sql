@@ -2096,5 +2096,13 @@ CREATE TABLE IF NOT EXISTS report_crash_messages (
 	KEY `id_crash-id_msg` (id_crash, id_msg)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 2026-12-01: the same crash point in other games (crash group pages).
-ALTER TABLE report_crash_groups ADD INDEX `location-type` (location, crash_type);
+-- 2026-12-01: groups are keyed by game + location only (the crash type at one point varies with the bad pointer's value);
+-- crash_types lists every type seen.  The location index finds the same crash point in other games.  Emptied and rebuilt with
+-- tools/crashes backfill.
+TRUNCATE TABLE report_crash_messages;
+TRUNCATE TABLE report_crash_groups;
+ALTER TABLE report_crash_groups
+	ADD COLUMN crash_types varchar(255) NOT NULL DEFAULT '' AFTER crash_type,
+	DROP INDEX `game-signature`,
+	ADD UNIQUE KEY `game-location` (id_game, location),
+	ADD INDEX location (location);

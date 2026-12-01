@@ -73,15 +73,15 @@ modified game, `unknown_id`, `""` = no disc image) and `crash_manual` (crash rep
 
 ### Crash groups
 
-Crash messages ("Crash: ..." kinds) of a game are grouped by crash type (`Read Word`, `CPU Jump`, `break instruction`...) and
-location: `module.section+offset` of the top stack frame that names a module (e.g. `pes2010_psp.text+45a4c`; the same wherever the
-game was loaded), else `pc:<PC>` (`ra:<RA>` for jumps to a bad address). Stack texts that differ further down are one group.
+Crash messages ("Crash: ..." kinds) of a game are grouped by location: `module.section+offset` of the top stack frame that names a module (e.g. `pes2010_psp.text+45a4c`; the same wherever the
+game was loaded), else `pc:<PC>` (`ra:<RA>` for jumps to a bad address). Stack texts that differ further down are one group, and so are different crash types at one point (a bad pointer
+can come out as `Read Word` or `Unknown`): `type` is the latest (`Read Word`, `CPU Jump`, `break instruction`...), `types` all seen.
 
 - `GET /crashes`: groups, newest report first. `status` (`open` = new + reoccurring, default; `new`, `resolved`, `reoccurring`,
   `ignored`, `any`), `min_version` (latest report from that version or newer), `real_ids=1` (only real PSP serials like ULUS10537,
   not mods with made-up IDs), `unmodified=1` (leave out groups whose every report came from a modified disc image), `game`,
-  `location` (+ `type`: one crash point in every game), `order=hits`, `limit`, `page`. Each has `hits`, `hits_modified_disc`,
-  `messages` (distinct texts), `other_games` (same type + location), `first_report`, `latest_report`, `latest_version`.
+  `location` (one crash point in every game), `order=hits`, `limit`, `page`. Each has `hits`, `hits_modified_disc`,
+  `messages` (distinct texts), `other_games` (same location), `first_report`, `latest_report`, `latest_version`.
 - `GET /crashes/:id`: one group with `message_list` (its texts, most hits first).
 - HTML: `/crashes` (the Crashes tab) and `/crashes/:id` (texts, the same crash point in other games, the individual reports).
 
