@@ -75,5 +75,9 @@ reports too: `UPDATE settings SET min_version_value=...` in the ppsspp_report DB
   from modified disc images. `sudo -u unknown ~unknown/ppsspp-report/tools/crashes summary` lists the biggest open groups;
   `tools/crashes backfill` groups crash messages that aren't in a group (safe to rerun). Resolve/ignore groups with
   `POST /api/v1/crashes/resolve` (API.md).
+- `/gpus` (GPUs tab): GPU models with compat/message/crash counts, drivers and devices (lib/gpus.js; GPU strings are mapped to models
+  by lib/gpumodels.js into report_gpu_info / report_gpu_models). Statistics live in memory: refreshed every 30 minutes, open message
+  counts every 6 hours (~30 s query). After changing the parser: `sudo -u unknown ~unknown/ppsspp-report/tools/gpus rebuild`, then
+  restart. `tools/gpus summary` shows the biggest models.
 - MySQL tuning for this server is in `/etc/mysql/mysql.conf.d/ppsspp-tuning.cnf` (buffer pool, temp table and sort sizes,
   redo log), with the reasons in comments.

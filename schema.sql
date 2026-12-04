@@ -2108,3 +2108,22 @@ ALTER TABLE report_crash_groups
 	DROP INDEX `game-signature`,
 	ADD UNIQUE KEY `game-location` (id_game, location),
 	ADD INDEX location (location);
+
+-- 2026-12-04: GPU models (lib/gpus.js, lib/gpumodels.js, pages /gpus).  The gpus table has one row per GPU string (every driver
+-- build); these map each row to a model.  Filled by the server's refresh and `tools/gpus map|rebuild`.
+CREATE TABLE IF NOT EXISTS report_gpu_models (
+	id_gpu_model mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
+	vendor varchar(32) NOT NULL,
+	model varchar(128) NOT NULL,
+	PRIMARY KEY (id_gpu_model),
+	UNIQUE KEY `vendor-model` (vendor, model)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS report_gpu_info (
+	id_gpu mediumint(8) unsigned NOT NULL,
+	id_gpu_model mediumint(8) unsigned NOT NULL,
+	api varchar(8) CHARACTER SET ascii NOT NULL DEFAULT '' COMMENT 'GL, GLES, Vulkan, D3D11, D3D9, Metal or empty',
+	driver varchar(128) NOT NULL DEFAULT '' COMMENT 'Driver version without build hashes',
+	PRIMARY KEY (id_gpu),
+	KEY `id_gpu_model` (id_gpu_model)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

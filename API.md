@@ -85,6 +85,23 @@ can come out as `Read Word` or `Unknown`): `type` is the latest (`Read Word`, `C
 - `GET /crashes/:id`: one group with `message_list` (its texts, most hits first).
 - HTML: `/crashes` (the Crashes tab) and `/crashes/:id` (texts, the same crash point in other games, the individual reports).
 
+### GPU models
+
+The app reports a GPU string per driver build (130k+ distinct strings); they are grouped into models (`Adreno 506`, `Mali-G52`,
+`NVIDIA GeForce GTX 1050`) with an API (`GL`, `GLES`, `Vulkan`, `D3D11`, `D3D9`, `Metal`) and a driver version without build hashes
+(lib/gpumodels.js). Statistics are precomputed in the server: every 30 minutes (compat reports, last seen, devices, crash groups) and
+every 6 hours (open messages per model and kind); `computed_at` / `messages_computed_at` say when. Right after a restart the
+endpoints answer 503 for about a minute.
+
+- `GET /gpus`: models, most recently seen first. `vendor`, `platform`, `api`, `text` (part of the name), `since` (YYYY-MM-DD,
+  last seen on or after), `min_version` (newest PPSSPP version seen with it), `order` (`last_seen`, `compat`, `messages`, `crashes`,
+  `drivers`, `model`), `limit`, `page`. Each has `compat_reports`, `open_messages`, `open_message_hits`, `open_crash_groups`,
+  `driver_versions`, `newest_driver`, `last_seen`, `newest_version`, `platforms`, `devices` (from `device_model`, sent by newer
+  builds) and `cpu_strings` (from compat reports; on Android often the board or SoC).
+- `GET /gpus/:id`: one model with every driver version (`compat_reports`, `last_seen`), `compat_ratings`, `message_kinds` (the open
+  kinds with the most hits from it), `crash_groups` (open group ids), `os`, and `extensions` of the newest driver per API.
+- HTML: `/gpus` (the GPUs tab) and `/gpus/:id`.
+
 ## Writing
 
 Both endpoints need `Authorization: Bearer <secret>` (one shared secret; ask the server owner), over https, in a POST with a JSON
