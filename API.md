@@ -87,20 +87,89 @@ can come out as `Read Word` or `Unknown`): `type` is the latest (`Read Word`, `C
 
 ### GPU models
 
-The app reports a GPU string per driver build (130k+ distinct strings); they are grouped into models (`Adreno 506`, `Mali-G52`,
-`NVIDIA GeForce GTX 1050`) with an API (`GL`, `GLES`, `Vulkan`, `D3D11`, `D3D9`, `Metal`) and a driver version without build hashes
-(lib/gpumodels.js). Statistics are precomputed in the server: every 30 minutes (compat reports, last seen, devices, crash groups) and
-every 6 hours (open messages per model and kind); `computed_at` / `messages_computed_at` say when. Right after a restart the
-endpoints answer 503 for about a minute.
+The app reports a GPU string per driver build (130k+ distinct strings). The server groups them into **models** (`Adreno 506`,
+`Mali-G52`, `NVIDIA GeForce GTX 1050`), each string with a graphics API (`GL`, `GLES`, `Vulkan`, `D3D11`, `D3D9`, `Metal`) and a
+driver version without build hashes (`r38p1-01eac0`, `V@0502.0`, `32.0.15.6094`; parser: lib/gpumodels.js). About 3,700 models
+appear in reports. Model ids are stable (table report_gpu_models).
 
-- `GET /gpus`: models, most recently seen first. `vendor`, `platform`, `api`, `text` (part of the name), `since` (YYYY-MM-DD,
-  last seen on or after), `min_version` (newest PPSSPP version seen with it), `order` (`last_seen`, `compat`, `messages`, `crashes`,
-  `drivers`, `model`), `limit`, `page`. Each has `compat_reports`, `open_messages`, `open_message_hits`, `open_crash_groups`,
-  `driver_versions`, `newest_driver`, `last_seen`, `newest_version`, `platforms`, `devices` (from `device_model`, sent by newer
-  builds) and `cpu_strings` (from compat reports; on Android often the board or SoC).
-- `GET /gpus/:id`: one model with every driver version (`compat_reports`, `last_seen`), `compat_ratings`, `message_kinds` (the open
-  kinds with the most hits from it), `crash_groups` (open group ids), `os`, and `extensions` of the newest driver per API.
-- HTML: `/gpus` (the GPUs tab) and `/gpus/:id`.
+The statistics are computed in the server, not per request, so every call is fast (under 0.1 s) and the whole list can be
+paged through freely:
+- every 30 minutes: compat reports, platforms, devices, CPU strings, drivers, crash groups, last seen (`computed_at`);
+- every 6 hours: open messages per model and kind (`messages_computed_at`; `null` until the first run, and then
+  `open_messages` / `open_message_hits` are `null` too).
+
+For a minute or two after a server restart both endpoints answer **503** `{"error": ...}`; retry later.
+
+#### `GET /gpus`
+
+Models, most recently seen first. Every model with at least one compat report or message is listed.
+
+| Param | Meaning |
+|---|---|
+| `vendor` | exact vendor name: `Qualcomm`, `ARM`, `Huawei`, `Imagination`, `Apple`, `Samsung`, `NVIDIA`, `AMD`, `Intel`, `Broadcom`, `Vivante`, `VIA`, `SiS`, `Microsoft`, `Software` (llvmpipe, SwiftShader, Basic Render Driver), `Virtual` (VMware, VirtualBox, virgl), `Unknown`, or the raw GL vendor string for rare ones |
+| `platform` | exact platform name as in `platforms` (`Android`, `Windows`, `Linux`, `Mac`, `iOS`, ...) |
+| `api` | `GL`, `GLES`, `Vulkan`, `D3D11`, `D3D9`, `Metal`: models with at least one GPU string from that API |
+| `text` | part of "vendor model", case-insensitive (`adreno 6`, `mali-g`, `rtx`) |
+| `since` | `YYYY-MM-DD`: last seen on or after that date |
+| `min_version` | newest PPSSPP version seen with the model is at least this (`v1.20.0`) |
+| `order` | `last_seen` (default), `compat` (most compat reports), `messages` (most open message hits), `crashes` (most open crash groups), `drivers` (most driver versions), `model` (name) |
+| `limit`, `page` | page size (default 25, max 100) and page number; `next` is the URL of the next page, absent on the last one |
+
+Response: `{ total, computed_at, messages_computed_at, gpus: [...], next }`. Each model:
+
+| Field | Meaning |
+|---|---|
+| `id`, `url`, `html` | model id, its API URL, its web page |
+| `vendor`, `model` | as above |
+| `apis` | `[{name, count}]`: count = distinct GPU strings (driver builds) seen per API, not reports |
+| `platforms` | `[{name, count}]`: reports per platform |
+| `compat_reports`, `compat_first`, `compat_latest` | compat (game rating) reports from this GPU, all time, and their date range |
+| `open_messages`, `open_message_hits` | open (new/reoccurring) messages of non-blocked kinds reported from this GPU, and the hits from this GPU. A message reported from several GPUs counts for each of them |
+| `open_crash_groups` | open crash groups (`/crashes`) with at least one message from this GPU |
+| `driver_versions`, `newest_driver` | number of distinct (API, driver) pairs; the most recently seen one `{api, driver}` |
+| `last_seen` | latest compat report or message hit from this GPU |
+| `newest_version` | newest PPSSPP version seen with it |
+| `devices` | `[{name, count}]` top 5 `Manufacturer:Model` strings, from message reports of builds since late 2026 (`device_model`), so it's sparse; count = reports |
+| `cpu_strings` | `[{name, count}]` top 5 CPU strings from compat reports (core count stripped). On Android this is often the board or SoC (`MT6580`, `sc8830`, `SAMSUNG Exynos7580`), so it's the best device hint for older reports |
+
+Dates are ISO 8601 UTC.
+
+#### `GET /gpus/:id`
+
+One model: everything above (with the top 20 `devices` and `cpu_strings`), plus:
+
+| Field | Meaning |
+|---|---|
+| `gpu_strings` | number of raw GPU strings grouped into this model |
+| `os` | `[{name, count}]` OS versions from message reports (`Android API 31`, ...), top 10 |
+| `compat_ratings` | `[{name, count}]` compat reports per rating: `perfect`, `playable`, `ingame`, `menu`, `none` |
+| `drivers` | every driver version, most recently seen first: `{api, driver, compat_reports, last_seen, gpu_strings}` |
+| `message_kinds` | the 25 open kinds with the most hits from this GPU: `{kind, template, open_messages, hits, url}`. Follow `url` (`/kinds/:id`, `/kinds/:id/messages`) for the texts |
+| `crash_groups` | ids of the open crash groups; details at `/crashes/:id` |
+| `extensions` | per API, the extension list of the newest driver: `{api, driver, names: [...]}` |
+
+Unknown id: 404. Bad parameters: 400 with `{"error": "..."}` naming the problem.
+
+#### Examples
+
+```sh
+UA='ppsspp-report-agent/1.0'
+# Biggest Android GPUs by compat reports
+curl -A "$UA" 'https://report.ppsspp.org/api/v1/gpus?platform=Android&order=compat&limit=50'
+# GPUs causing the most open message hits, seen this year
+curl -A "$UA" 'https://report.ppsspp.org/api/v1/gpus?order=messages&since=2026-01-01'
+# All Adreno 6xx models
+curl -A "$UA" 'https://report.ppsspp.org/api/v1/gpus?text=adreno%206&limit=100'
+# One model in full (Mali-400): drivers, ratings, top message kinds, extensions
+curl -A "$UA" 'https://report.ppsspp.org/api/v1/gpus/66?pretty=1'
+```
+
+To see whether a message kind is GPU-specific, compare its hits across models (`message_kinds` of each), or use
+`/kinds/:id/messages`, whose messages list the GPUs (with driver strings) that reported them.
+
+Caveats: the grouping is heuristic. Garbage or empty strings from old builds end up in vendor `Unknown`, and a few rare GPUs keep a
+raw vendor name. Counts cover everything ever stored (compat reports go back to 2014),
+so use `since` / `min_version` for current hardware. HTML versions: `/gpus` (the GPUs tab) and `/gpus/:id`.
 
 ## Writing
 
