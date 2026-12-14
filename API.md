@@ -68,7 +68,10 @@ sent with it: `seconds_played` (emulated seconds since the game booted; newer bu
 `fps`, `vps`, `savestate_used`, `pixel_width`/`pixel_height`, `sdkver`, `module_ver`, `firmware`, `file_type`, `disc_container`,
 `os`, `os_build`, `device_model`, `module_name` and `module_crc` (boot module and the CRC32 of its ELF, hex; stored since 2026-11-30),
 and from newer builds `disc_size` (bytes), `disc_db` (disc image vs PPSSPP's game DB: `match`, `size_mismatch` = most likely a
-modified game, `unknown_id`, `""` = no disc image) and `crash_manual` (crash reported with the button). Fields a build doesn't send are `null` or `""`. Same data in HTML: `/logs/message/:id`
+modified game, `unknown_id`, `""` = no disc image) and `crash_manual` (crash reported with the button). Crash reports from newer builds
+(since 2026-12-14) also have `modules`: the game's loaded modules, `[{name, load_address, size}]` sorted by `load_address` (numbers;
+the module's code is at `load_address <= A < load_address + size`, so the PC/RA in the crash text map to module+offset); `null` when not sent. With it, `crash_at` has the crash's `pc` and `ra`
+(`ra` null when the text has none) as `{address, name, offset}` (`name`/`offset` null when the address is in no listed module). Fields a build doesn't send are `null` or `""`. Same data in HTML: `/logs/message/:id`
 (the Hits number on the `/logs` pages links there) and `/logs/all`.
 
 ### Crash groups

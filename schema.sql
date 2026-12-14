@@ -2127,3 +2127,8 @@ CREATE TABLE IF NOT EXISTS report_gpu_info (
 	PRIMARY KEY (id_gpu),
 	KEY `id_gpu_model` (id_gpu_model)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2026-12-14: crash reports from newer builds send "modules", the loaded modules (name, load_address and size of the code) as JSON
+-- (lib/modules.js).  Stored per report, cleaned up; NULL when not sent.  The crash pages show the PC and RA as module+offset.
+ALTER TABLE report_message_reports
+	ADD COLUMN modules text NULL DEFAULT NULL, ALGORITHM=INSTANT;
