@@ -2132,3 +2132,20 @@ CREATE TABLE IF NOT EXISTS report_gpu_info (
 -- (lib/modules.js).  Stored per report, cleaned up; NULL when not sent.  The crash pages show the PC and RA as module+offset.
 ALTER TABLE report_message_reports
 	ADD COLUMN modules text NULL DEFAULT NULL, ALGORITHM=INSTANT;
+
+-- 2026-12-18: message blocks (lib/msgblocks.js, tools/message): one message text of one kind, in one game (id_game) or in every
+-- game (id_game NULL).  Incoming reports of it are dropped (outcome blocked_message); blocking marks the covered messages ignored.
+CREATE TABLE IF NOT EXISTS report_message_blocks (
+	id_block int(10) unsigned NOT NULL AUTO_INCREMENT,
+	id_msg_kind int(10) unsigned NOT NULL,
+	message_text varchar(4096) CHARACTER SET utf8mb3 NOT NULL,
+	text_hash binary(20) NOT NULL,
+	id_game char(18) CHARACTER SET latin1 NULL DEFAULT NULL,
+	id_msg int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The message the block was made from.',
+	note varchar(255) NOT NULL DEFAULT '',
+	created_at datetime NOT NULL,
+	hits int(10) unsigned NOT NULL DEFAULT 0,
+	last_hit datetime NULL DEFAULT NULL,
+	PRIMARY KEY (id_block),
+	KEY `id_msg_kind-text_hash` (id_msg_kind, text_hash)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

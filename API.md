@@ -44,6 +44,7 @@ Lists default to `new` + `reoccurring`, so resolved and ignored messages drop ou
 | `GET /messages/:id/reports` | The message's individual reports, newest first (see below). `before` cursor, `next` link |
 | `GET /reports` | The newest individual reports of all messages as they came in, repeats included; each also has `kind`, `game`, `text_start` (first 400 characters) and `status`. Only open (new/reoccurring) messages of kinds that aren't blocked, unless `all=1` |
 | `GET /block-rules` | Game block rules: reports from matching games are dropped. `id`, `match`, `pattern`, `scope`, `note`, `hits`, `last_hit` |
+| `GET /message-blocks` | Blocked message texts: `id`, `kind`, `text`, `game` (null = every game), `message` (the message it was made from), `note`, `hits` (reports dropped), `last_hit` |
 | `GET /stats` | Ingest counters: per hour and outcome, how many reports were stored or dropped and why; `versions`: incoming reports per PPSSPP version, counted before dropping, over 1/7/30 days |
 
 Filters (`/kinds/:id/groups` and `/kinds/:id/messages`):
@@ -230,6 +231,14 @@ reports from matching games are accepted but dropped (within a minute). `match`:
 case-insensitive), `module` (boot module or a module in a crash stack). `scope`: `all` (default; compat reports too), `messages`,
 `crashes`. `dry_run: true` only returns what it would match (games, stored/open messages). `ignore_existing` marks the matching games'
 open messages ignored. `keep_real_ids: true` skips games with a real PSP serial unless the report's `disc_db` is `size_mismatch`. `POST /block-rules/:id/delete` removes one.
+
+### `POST /messages/:id/block`
+
+Blocks one message: new reports of the same kind with the same text from the same game are accepted but dropped (outcome
+`blocked_message` on /stats). `{"all_games": true}` blocks the text in every game. Also `note`, `dry_run` (only counts what it
+covers). The covered open messages are marked ignored (note "Blocked (message block #N)"), so they leave the lists; `GET
+/messages/:id` then has `blocked_by: N`. `POST /message-blocks/:id/delete` removes a block and reopens the messages it ignored.
+Use this for one noisy text; `POST /kinds/:id/block` drops a whole kind.
 
 ## Errors
 

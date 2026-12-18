@@ -43,6 +43,17 @@ are accepted but dropped; what's already stored stays visible. Takes effect with
     sudo -u unknown ~unknown/ppsspp-report/tools/kind block 455 808
     sudo -u unknown ~unknown/ppsspp-report/tools/kind unblock 455
 
+## Blocking single messages
+
+For one noisy text rather than a whole kind: block a message (the number in /logs/message/<id>) in its game, or its text in every
+game with `--all-games`. New reports of it are dropped (outcome `blocked_message` on /stats), the covered open messages are marked
+ignored; `unblock` reopens them. Takes effect within a minute. Also `POST /api/v1/messages/:id/block` (API.md).
+
+    sudo -u unknown ~unknown/ppsspp-report/tools/message list
+    sudo -u unknown ~unknown/ppsspp-report/tools/message block 2793515 --dry-run
+    sudo -u unknown ~unknown/ppsspp-report/tools/message block 2793515 --all-games --note "XMB memory stick devctl"
+    sudo -u unknown ~unknown/ppsspp-report/tools/message unblock 1
+
 ## Blocking games (modified games, XMB...)
 
 Block rules drop every report from matching games (outcome `blocked_game` on /stats). Match types: `game` (exact ID like
