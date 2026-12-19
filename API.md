@@ -240,6 +240,26 @@ covers). The covered open messages are marked ignored (note "Blocked (message bl
 /messages/:id` then has `blocked_by: N`. `POST /message-blocks/:id/delete` removes a block and reopens the messages it ignored.
 Use this for one noisy text; `POST /kinds/:id/block` drops a whole kind.
 
+## Ad hoc servers (for PPSSPP)
+
+`GET /adhoc-servers` returns PPSSPP's ad hoc server list (the same JSON as
+`https://metadata.ppsspp.org/adhoc-servers.json`, every field unchanged) with a `monitor` object added to each server: the
+results of the checks this server runs every 15 minutes (from Sweden). Each check is a TCP connect to port 27312 (ad hoc server)
+and 27313 (relay); no login is sent.
+
+| Field | |
+|---|---|
+| `status` | `up` (both ports answer), `partial` (one does), `down` (neither, or DNS failed), `unknown` (not checked yet) |
+| `checked_at` | time of the latest check (ISO, UTC) |
+| `ping_ms` | connect time to port 27312 (else 27313) at the latest check: one round trip from Sweden; `null` if no answer |
+| `adhoc_port_ms`, `relay_port_ms` | the two ports separately |
+| `avg_ping_ms_24h` | average connect time to 27312 over 24 hours |
+| `players` | players at the latest check, from the server's status file (`null` if it has none or it couldn't be read) |
+| `uptime_24h`, `uptime_7d` | percent of checks where port 27312 answered |
+| `last_up` | latest check where port 27312 answered (last 30 days) |
+
+A top-level `monitor` object describes the checks. Cached for a minute. The page `/adhoc` shows the same (unlisted for now).
+
 ## Errors
 
 JSON `{"error": "..."}` with 400 (bad parameter), 401 (missing or wrong secret), 404 (no such kind/message), 503 (query took too
