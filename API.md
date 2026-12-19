@@ -251,7 +251,7 @@ and 27313 (relay); no login is sent.
 |---|---|
 | `status` | `up` (both ports answer), `partial` (one does), `down` (neither, or DNS failed), `unknown` (not checked yet) |
 | `checked_at` | time of the latest check (ISO, UTC) |
-| `ping_ms` | connect time to port 27312 (else 27313) at the latest check: one round trip from Sweden; `null` if no answer |
+| `ping_ms` | connect time to port 27312 (else 27313) at the latest check: one round trip **from Sweden** (a rough guide only, not the player's ping); `null` if no answer |
 | `adhoc_port_ms`, `relay_port_ms` | the two ports separately |
 | `avg_ping_ms_24h` | average connect time to 27312 over 24 hours |
 | `players` | players at the latest check, from the server's status file (`null` if it has none or it couldn't be read) |
