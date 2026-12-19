@@ -256,7 +256,8 @@ and 27313 (relay); no login is sent.
 | `avg_ping_ms_24h` | average connect time to 27312 over 24 hours |
 | `players` | players at the latest check, from the server's status file (`null` if it has none or it couldn't be read) |
 | `uptime_24h`, `uptime_7d` | percent of checks where port 27312 answered |
-| `last_up` | latest check where port 27312 answered (last 30 days) |
+| `last_up` | latest check where port 27312 answered (null if none since `monitored_since`) |
+| `monitored_since` | oldest check still stored (history is kept 30 days; for a new server, its first check). Uptimes and `last_up` only cover the time since then |
 
 A top-level `monitor` object describes the checks. Cached for a minute. The page `/adhoc` shows the same (unlisted for now).
 
