@@ -2149,3 +2149,19 @@ CREATE TABLE IF NOT EXISTS report_message_blocks (
 	PRIMARY KEY (id_block),
 	KEY `id_msg_kind-text_hash` (id_msg_kind, text_hash)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2026-12-19: ad hoc relay server monitor (lib/adhoc.js, /adhoc): one row per listed server per check (every 15 minutes, kept 30
+-- days).  adhoc_ms / relay_ms = TCP connect time to ports 27312 / 27313, NULL = no answer; players = from the server's status file.
+CREATE TABLE IF NOT EXISTS report_adhoc_checks (
+	id_check int(10) unsigned NOT NULL AUTO_INCREMENT,
+	checked_at datetime NOT NULL,
+	host varchar(255) NOT NULL,
+	ip varchar(45) CHARACTER SET ascii NULL DEFAULT NULL,
+	adhoc_ms float NULL DEFAULT NULL,
+	relay_ms float NULL DEFAULT NULL,
+	players int(10) unsigned NULL DEFAULT NULL,
+	error varchar(128) NOT NULL DEFAULT '',
+	PRIMARY KEY (id_check),
+	KEY `host-checked_at` (host, checked_at),
+	KEY checked_at (checked_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
