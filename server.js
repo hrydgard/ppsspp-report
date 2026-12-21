@@ -198,6 +198,14 @@ var ReportApp = function() {
         self.app.set('trust proxy', true);
         self.app.use(bodyParser.urlencoded({ extended: false }));
         self.app.use(bodyParser.json());
+        // Malformed JSON bodies: a JSON 400 instead of Express's HTML error page (which shows a stack trace).
+        self.app.use(function (err, req, res, next) {
+            if (err && (err.type === 'entity.parse.failed' || err.type === 'entity.too.large' || err.status === 400 || err.status === 413)) {
+                res.status(err.status || 400).json({ error: err.type === 'entity.too.large' ? 'Request body too large' : 'Malformed request body (expected JSON)' });
+                return;
+            }
+            next(err);
+        });
 
         //  Add handlers for the app (from the routes).
         self.createRoutes();
