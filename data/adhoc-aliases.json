@@ -1,0 +1,7 @@
+{
+	"note": "Hand-kept: game names some ad hoc servers use that no other source matches (normalized when compared), mapped to any product ID of the game. Unmatched names are listed at the bottom of /adhoc/games. Changes apply after a restart or the 6-hourly rebuild.",
+	"aliases": {
+		"Monster Hunter 2G": "ULJM05500",
+		"Monster Hunter 3": "ULJM05800"
+	}
+}

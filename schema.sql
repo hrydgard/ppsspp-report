@@ -2165,3 +2165,18 @@ CREATE TABLE IF NOT EXISTS report_adhoc_checks (
 	KEY `host-checked_at` (host, checked_at),
 	KEY checked_at (checked_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Games being played on the ad hoc servers (lib/adhoc.js): one row per check, server and game with players, as the server's
+-- status file names it (matched to games when read, by lib/gamenames.js).  Kept 30 days.
+CREATE TABLE IF NOT EXISTS report_adhoc_game_checks (
+	id_game_check int(10) unsigned NOT NULL AUTO_INCREMENT,
+	checked_at datetime NOT NULL,
+	host varchar(255) NOT NULL,
+	name varchar(128) NOT NULL DEFAULT '',
+	ids varchar(255) CHARACTER SET ascii NOT NULL DEFAULT '',
+	players smallint(5) unsigned NOT NULL,
+	rooms smallint(5) unsigned NOT NULL DEFAULT 0,
+	PRIMARY KEY (id_game_check),
+	KEY checked_at (checked_at),
+	KEY `host-checked_at` (host, checked_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

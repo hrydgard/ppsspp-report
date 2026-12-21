@@ -261,6 +261,23 @@ and 27313 (relay); no login is sent.
 
 Servers that were down at the latest check are moved to the end of the list; otherwise the order is the list's own (both groups keep it). A top-level `monitor` object describes the checks. Cached for a minute. The page `/adhoc` shows the same (unlisted for now).
 
+`GET /adhoc-games` lists the games being played on those servers, from each server's status file at each check, matched to one
+game across servers and regions (servers name games differently; names and IDs are matched using the AemuPostoffice game list,
+redump.csv, the titles in reports and a small alias list). `?game=ULUS10391` (any product ID of the game) returns just that game
+(with zero players if nobody is playing it): meant for the app, to show where the running game is being played.
+
+| Field | |
+|---|---|
+| `key`, `title`, `ids` | the game: its main ID, display title, and all product IDs (regions) counted as this game |
+| `players_now` | players at the latest check (`checked_at` at the top level), all servers together |
+| `servers_now` | `[{host, server, players, rooms}]` at the latest check, most players first |
+| `peak_24h` | most players at one check in the last 24 hours |
+| `player_hours_7d` | players x check interval, summed over 7 days (sessions between checks are missed) |
+| `last_seen` | latest check where it had players (7 days back) |
+
+Games with players in the last 7 days, most players now first. Names that couldn't be matched to a game are left out here (the
+page `/adhoc/games` lists them). Cached for a minute.
+
 ## Errors
 
 JSON `{"error": "..."}` with 400 (bad parameter), 401 (missing or wrong secret), 404 (no such kind/message), 503 (query took too
