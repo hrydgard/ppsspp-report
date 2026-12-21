@@ -2180,3 +2180,8 @@ CREATE TABLE IF NOT EXISTS report_adhoc_game_checks (
 	KEY checked_at (checked_at),
 	KEY `host-checked_at` (host, checked_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2026-12-21: crash reports from PPSSPP 2.0.2+ send "adhoc", the ad hoc networking state at the crash (lib/adhocstate.js), as JSON.
+-- Stored per report with only the known keys; NULL when not sent.  Shown on the crash/report pages and in the API.
+ALTER TABLE report_message_reports
+	ADD COLUMN adhoc varchar(255) NULL DEFAULT NULL, ALGORITHM=INSTANT;
