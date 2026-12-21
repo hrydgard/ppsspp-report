@@ -32,6 +32,46 @@ PPSSPP builds (v1.19.0 and newer; older reports are dropped) send log messages w
 Lists default to `new` + `reoccurring`, so resolved and ignored messages drop out. `status=any` shows everything. Messages carry
 `fixed_version`, `fixed_version_value`, `note` and `resolved_at`. Resolutions made before 2026-11-08 have only `fixed_version_value`.
 
+## Summaries (start here)
+
+Three endpoints answer the usual questions in one call. Hit counts come from every report; the `reports` / `summary` /
+`crash_reports` parts summarize the newest 1000 **stored** reports (kept since 2026-11-12, newest 100 per message) and say how many
+they looked at. `min_version` / `max_version` work as elsewhere (a release as `max_version` includes its dev builds).
+
+- `GET /games/:id/summary`: everything about one game. `:id` is a serial (`ULJM05800`) or game id (`ULJM05800_1.02`). By default
+  the game's other regions/editions are included (same grouping as the ad hoc games page: aemu crosslinks + redump titles);
+  `group=0` for just that serial, or with a full game id just that version. Returns `game` (serials, the game ids found),
+  `totals`, `kinds` (non-crash kinds with hits in range), `messages` (top 100), `crash_groups` (with `hits_in_range`,
+  `first_version`, the first line of the top crash text) and `crash_reports` (summary). `compare=v1.20.4` adds `hits_compare` = hits
+  from that release and its dev builds. With `min_version`, `new_in_range` means "no hits from any version below min_version".
+  `status` defaults to `any`.
+- `GET /kinds/:id/stats`: one kind in numbers: `totals`, `new_in_range`, `releases` (hits per release, dev builds under their
+  release), `versions` (newest 50 exact versions; `versions_total`), top 25 `games` and distinct `texts` (with `first_version`,
+  `new_in_range`, an example message), and `reports` (summary). `status` defaults to `any`.
+- `GET /crashes/:id/reports`: the crash group's individual reports (newest 100, cursor `next`) and, on the first page, a
+  `summary`: versions, platforms, OS, device models, GPUs, `cpu_core` (JIT / IR Interpreter / Interpreter / JIT using IR),
+  `seconds_played` (min/median/p90/max, emulated seconds since boot), `savestate_used`, `crash_manual`, `file_type`, `disc_db`,
+  `module_sets`, `crash_pc` (PC as module+offset), `settings_changed` (most often non-default settings), `adhoc` (see below).
+
+`first_version` (oldest version reported from) is also on every message and crash group. Crash reports only exist from v1.20.4-5123
+dev builds on, so a crash can't look older than that.
+
+**Not in reports**: network/ad hoc settings (relay mode, server), fast memory, "ignore bad memory accesses", register dumps. The
+`modules` list only has real loaded modules: modules PPSSPP emulates in HLE (all the net/ad hoc ones) never appear.
+
+**Ad hoc state** (crash reports from PPSSPP 2.0.2+): `adhoc` on a report = `{inited, ctl_inited, matching_inited, game_mode,
+ctl_state, relay, pdp_sockets, ptp_sockets}` at the crash (`ctl_state` = ADHOCCTL_STATE_*: 0 disconnected, 1 connected, 2 scanning,
+3 game mode, 4 discover, 5 wol; `relay` = the aemu postoffice relay is in use); `null` from older builds. Summaries count
+`reports_with_state`, `active` (library/adhocctl initialized or sockets open), `relay`, `game_mode`, `ctl_state`, socket spreads.
+
+```sh
+UA='User-Agent: ppsspp-report-agent/1.0'
+curl -sH "$UA" 'https://report.ppsspp.org/api/v1/games/ULJM05800/summary?min_version=v2.0&compare=v1.20.4&pretty=1'
+curl -sH "$UA" 'https://report.ppsspp.org/api/v1/kinds/970/stats?min_version=v2.0&pretty=1'
+curl -sH "$UA" 'https://report.ppsspp.org/api/v1/crashes?game=ULJM05800_1.02&order=hits&pretty=1'
+curl -sH "$UA" 'https://report.ppsspp.org/api/v1/crashes/1540/reports?pretty=1'
+```
+
 ## Reading
 
 | Endpoint | What |
