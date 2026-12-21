@@ -1,0 +1,214 @@
+/* ===== Match www.ppsspp.org ==================================================
+   Overrides on top of Bootstrap 2 (style.css), built into style.min.css after it.
+   Colors, fonts and the header follow the main site's dark theme
+   (ppsspp-site static/css/vars.css, style.css, top-nav.css).
+   ========================================================================== */
+
+:root {
+  --pp-primary: #33b5e5;
+  --pp-primary-light: #6dc9eb;
+  --pp-bg: #1c1e21;          /* --color-gray-900, page background */
+  --pp-surface: #34383d;     /* --color-gray-800, cards/tables/inputs */
+  --pp-border: #4e535a;      /* --color-gray-700 */
+  --pp-text: #d5d8dc;        /* --color-text */
+  --pp-muted: #a3a9b1;       /* --color-text-muted */
+  --pp-heading: #f5f6f7;     /* --color-gray-100 */
+  --pp-font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Base */
+html { background-color: var(--pp-bg); }
+
+body {
+  font-family: var(--pp-font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--pp-text);
+  background: var(--pp-bg);
+  padding-top: 63px; /* 60px header + 3px border */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--pp-font);
+  font-weight: bold;
+  color: var(--pp-heading);
+  line-height: 1.25;
+  margin: 12px 0 9px;
+}
+h1 { font-size: 30px; }
+h2 { font-size: 24px; }
+h3 { font-size: 21px; }
+h4 { font-size: 18px; }
+
+p, li { line-height: 1.6; }
+p { margin-bottom: 12px; }
+
+a { color: var(--pp-primary); }
+a:hover { color: var(--pp-primary); text-decoration: underline; }
+
+.muted, small { color: var(--pp-muted); }
+
+hr { border-top: 1px solid var(--pp-border); border-bottom: 0; }
+
+pre, code {
+  background-color: var(--pp-surface);
+  border-color: var(--pp-border);
+  color: var(--pp-text);
+}
+
+/* Form controls */
+label, input, button, select, textarea,
+.navbar-search .search-query {
+  font-family: var(--pp-font);
+  font-size: 15px;
+}
+
+input[type="text"], input[type="search"], input[type="number"], select, textarea,
+.search-query, .navbar .search-query, .navbar .search-query:focus {
+  color: var(--pp-text);
+  background-color: var(--pp-surface);
+  border: 1px solid var(--pp-border);
+  border-radius: 5px;
+  box-shadow: none;
+  height: auto;
+  padding: 5px 8px;
+  line-height: 1.4;
+}
+input[type="text"]:focus, select:focus, textarea:focus {
+  border-color: var(--pp-primary);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--pp-primary);
+}
+input::placeholder { color: #8d949e; }
+
+.btn, button, input[type="submit"] {
+  font-weight: 600;
+  color: var(--pp-bg);
+  text-shadow: none;
+  background: var(--pp-primary);
+  border: 2px solid var(--pp-primary);
+  border-radius: 5px;
+  box-shadow: none;
+  padding: 4px 12px;
+}
+.btn:hover, button:hover, input[type="submit"]:hover {
+  color: var(--pp-bg);
+  background: var(--pp-primary-light);
+  border-color: var(--pp-primary-light);
+}
+
+/* Header, like the main site's .top-nav */
+.navbar .navbar-inner {
+  background: #000;
+  filter: none;
+  min-height: 60px;
+  border: 0;
+  border-bottom: 3px solid var(--pp-primary);
+  box-shadow: none;
+}
+
+.navbar .brand {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 24px 0 0;
+  margin-left: 0;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  border: 0;
+}
+.navbar .brand::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  margin-right: 1ch;
+  background: url('../img/ppsspp-icon.png') center / 32px 32px no-repeat;
+}
+.navbar .brand:hover { border: 0; color: var(--pp-primary); }
+
+.navbar .nav > li > a,
+.navbar .nav li > a {
+  font-size: 16px;
+  line-height: 20px;
+  color: #fff;
+  text-shadow: none;
+  border: 0;
+  padding: 20px 9px 17px;
+  border-bottom: 3px solid transparent;
+}
+.navbar .nav li > a:hover {
+  color: var(--pp-primary);
+  background: transparent;
+  border-bottom: 3px solid transparent;
+  text-decoration: underline;
+}
+.navbar .nav .active > a,
+.navbar .nav .active > a:hover {
+  color: #fff;
+  background: transparent;
+  box-shadow: none;
+  border-bottom: 3px solid var(--pp-primary);
+  text-decoration: none;
+}
+
+/* Tables */
+.table th, .table td {
+  border-top: 1px solid var(--pp-border);
+  line-height: 1.4;
+}
+.table th, .table thead th { color: var(--pp-heading); }
+.table-striped tbody tr:nth-child(odd) td,
+.table-striped tbody tr:nth-child(odd) th {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+.table tbody tr:hover td,
+.table tbody tr:hover th {
+  background-color: var(--pp-surface);
+}
+
+/* Logs tables (logs.less): dense data, a bit smaller than prose */
+#reporting-logs-table, .reports-table { font-size: 14px; }
+#reporting-logs-table input, #reporting-logs-table select { font-size: 14px; }
+#reporting-logs-table th {
+  color: var(--pp-heading);
+  padding: 6px 4px;
+  border-bottom: 2px solid var(--pp-border);
+}
+#reporting-logs-table tr:nth-child(even) { background: rgba(255, 255, 255, 0.04); }
+#reporting-logs-table tr:hover { background: var(--pp-surface); }
+#reporting-logs-table td { padding: 6px; border-top: 1px solid #2c2f33; }
+#reporting-logs-table a { color: var(--pp-text); }
+#reporting-logs-table a:hover { color: var(--pp-primary); }
+
+/* Compat pages (compat.less) */
+.table-tbody-striped > tbody:hover td,
+.table-tbody-striped > tbody:hover th,
+.compat-report-list tbody :target td,
+.compat-report-list tbody :target + tr td {
+  background-color: var(--pp-surface);
+}
+
+/* Labels/badges: same colors, rounder and without the bevel */
+.label, .badge {
+  font-family: var(--pp-font);
+  text-shadow: none;
+  border-radius: 4px;
+}
+
+/* Space between the header and the first thing on the page */
+.container.report-ppsspp-org { padding-top: 16px; }
+
+/* Footer */
+footer { color: var(--pp-muted); font-size: 14px; }
+footer a { color: var(--pp-text); }
+footer a:hover { color: var(--pp-primary); }
+
+/* Narrow screens: Bootstrap's responsive navbar turns static */
+@media (max-width: 979px) {
+  body { padding-top: 0; }
+  .navbar { margin-bottom: 0; }
+  .navbar .navbar-inner { padding: 0 12px; }
+  .navbar .brand { height: 48px; }
+  .navbar .nav li > a { padding: 6px 9px 5px; }
+}

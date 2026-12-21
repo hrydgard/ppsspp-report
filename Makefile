@@ -5,9 +5,12 @@ GZIP = gzip -9
 
 # TODO: source-map?  Should generate gzip as well.
 
-all: css/style.min.css css/logs.min.css css/compat.min.css js/common.min.js js/game.min.js js/games.min.js
+all: css/style.min.css css/site.min.css css/logs.min.css css/compat.min.css js/common.min.js js/game.min.js js/games.min.js
 
 css/style.min.css: css/style.css
+	sh -c 'cat $^ | $(CLEANCSS) -o $@'
+
+css/site.min.css: css/site.css
 	sh -c 'cat $^ | $(CLEANCSS) -o $@'
 
 css/logs.min.css: css/logs.less
