@@ -259,7 +259,7 @@ and 27313 (relay); no login is sent.
 | `last_up` | latest check where port 27312 answered (null if none since `monitored_since`) |
 | `monitored_since` | oldest check still stored (history is kept 30 days; for a new server, its first check). Uptimes and `last_up` only cover the time since then |
 
-Servers that were down at the latest check are moved to the end of the list; otherwise the order is the list's own (both groups keep it). A top-level `monitor` object describes the checks. Cached for a minute. The page `/adhoc` shows the same (unlisted for now).
+Servers that were down at the latest check are moved to the end of the list; otherwise the order is the list's own (both groups keep it). A top-level `monitor` object describes the checks. Cached for a minute. The page `/adhoc` shows the same.
 
 `GET /adhoc-games` lists the games being played on those servers, from each server's status file at each check, matched to one
 game across servers and regions (servers name games differently; names and IDs are matched using the AemuPostoffice game list,
