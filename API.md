@@ -271,8 +271,8 @@ redump.csv, the titles in reports and a small alias list). `?game=ULUS10391` (an
 | `key`, `title`, `ids` | the game: its main ID, display title, and all product IDs (regions) counted as this game |
 | `players_now` | players at the latest check (`checked_at` at the top level), all servers together |
 | `servers_now` | `[{host, server, players, rooms}]` at the latest check, most players first |
-| `peak_24h` | most players at one check in the last 24 hours |
-| `player_hours_7d` | players x check interval, summed over 7 days (sessions between checks are missed) |
+| `peak_24h` | most players at one check in the last 24 hours; `null` until there are 24 hours of data (`data_since` at the top level) |
+| `player_hours_7d` | players x check interval, summed over 7 days (sessions between checks are missed); `null` until there are 24 hours of data, and covering only the time since `data_since` until there's a week |
 | `last_seen` | latest check where it had players (7 days back) |
 
 Games with players in the last 7 days, most players now first. Names that couldn't be matched to a game are left out here (the
