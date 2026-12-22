@@ -204,6 +204,47 @@ footer { color: var(--pp-muted); font-size: 14px; }
 footer a { color: var(--pp-text); }
 footer a:hover { color: var(--pp-primary); }
 
+/* Narrow screens: data tables become one card per row, "Label  value" per cell.
+   The labels come from the header row (data-label, set by a script in the page). */
+@media (max-width: 700px) {
+  table.stackable, .stackable tbody, .stackable tr, .stackable td { display: block; width: auto; }
+  table.stackable { margin: 2ex 0; }
+  .stackable tr.stack-head { display: none; }
+  .stackable tr { position: relative; padding: 8px 4px; border-top: 1px solid var(--pp-border); }
+  #reporting-logs-table.stackable td, table.stackable td {
+    position: relative;
+    padding: 1px 0 1px 9em;
+    min-height: 1.4em;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .stackable td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    width: 8.5em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--pp-muted);
+    font-weight: 600;
+  }
+  /* A cell without a header (e.g. the status dot) goes to the card's top right corner. */
+  #reporting-logs-table.stackable td[data-label=""], table.stackable td[data-label=""] {
+    position: absolute;
+    top: 6px;
+    right: 4px;
+    padding: 0;
+  }
+  .stackable td[data-label=""]::before { display: none; }
+  .stackable td:empty { display: none; }
+  .stackable td .message a, .stackable td.message a { max-height: none; }
+  /* Other wide tables scroll sideways instead of running off the page. */
+  table.reports-table:not(.stackable), table.stats-table:not(.stackable) { display: block; overflow-x: auto; }
+}
+
 /* Narrow screens: Bootstrap's responsive navbar turns static */
 @media (max-width: 979px) {
   body { padding-top: 0; }
