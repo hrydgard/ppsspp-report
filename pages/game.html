@@ -34,13 +34,17 @@
 			<div>
 				<div class="icon_img"></div>
 				<h2 class="page-title"></h2>
-				<p>See <a href="logs_url">reported log data</a> for this game.</p>
+				<p class="only_overview">See <a href="logs_url">reported log data</a> for this game.</p>
+				<p class="only_full"><a href="game_page_url">Back to the game page</a> (summary, related versions, links).</p>
 			</div>
 		</div>
 
+		<div class="only_overview">
 		<ul class="screenshots dragscroll"><li class="screenshot"></li></ul>
 
 		<div class="game-links"></div>
+
+		<div class="compat-summary"></div>
 
 		<h2 class="no_versions">Related game versions:</h2>
 		<ul class="no_versions">
@@ -59,7 +63,10 @@
 			</li>
 		</ul>
 
-		<h2>Compatibility reports:</h2>
+		</div>
+
+		<h2 class="only_overview">Latest compatibility reports:</h2>
+		<h2 class="only_full">Compatibility reports:</h2>
 		<table class="table table-tbody-striped compat-report-list tablesaw tablesaw-stack" data-tablesaw-mode="stack">
 			<thead>
 				<tr>
@@ -102,6 +109,7 @@
 			</tbody>
 		</table>
 
+		<p class="only_overview"><a href="reports_url" class="all_reports_text"></a></p>
 		<div class="pagination-holder"></div>
 	</div>
 
