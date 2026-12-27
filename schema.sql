@@ -2229,5 +2229,6 @@ CREATE TABLE IF NOT EXISTS game_release_links (
 	views int(10) unsigned NULL DEFAULT NULL COMMENT 'forum thread views when built',
 	updated_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	PRIMARY KEY (id_link),
-	KEY id_release (id_release)
+	KEY id_release (id_release),
+	KEY type_target (type, target(16)) COMMENT 'forum plugin ppgame: thread -> games'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
