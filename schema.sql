@@ -2232,3 +2232,9 @@ CREATE TABLE IF NOT EXISTS game_release_links (
 	KEY id_release (id_release),
 	KEY type_target (type, target(16)) COMMENT 'forum plugin ppgame: thread -> games'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2026-12-27: one category per release (lib/gamecategories.js), rewritten by `tools/gamedb categories write` and after `build`.
+ALTER TABLE game_releases
+	ADD COLUMN category varchar(16) CHARACTER SET ascii NULL DEFAULT NULL COMMENT 'lib/gamecategories.js CATEGORIES',
+	ADD COLUMN category_source varchar(8) CHARACTER SET ascii NULL DEFAULT NULL COMMENT 'manual, kind, genres, wikidata',
+	ADD KEY category (category);

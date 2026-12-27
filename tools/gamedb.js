@@ -9,6 +9,7 @@
 //   tools/gamedb summary            counts by kind and by join source
 //   tools/gamedb links [write]      recompute links (Wikidata, forum threads); without "write" only counts
 //   tools/gamedb fetch-wikidata     refresh data/wikidata-psp.json from query.wikidata.org (then links write)
+//   tools/gamedb categories [write] [--unassigned]   recompute categories (data/game-categories.tsv, genres, Wikidata)
 //
 // Sources and hand corrections: data/README.md, data/game-overrides.json.
 
@@ -16,6 +17,7 @@ process.env.GAMENAMES_NO_AUTOLOAD = '1';
 const pool = require('../lib/db');
 const gamedb = require('../lib/gamedb');
 const gamelinks = require('../lib/gamelinks');
+const gamecategories = require('../lib/gamecategories');
 
 async function show(arg)
 {
@@ -68,6 +70,17 @@ function printLinks(s, written, review)
 	}
 }
 
+function printCategories(s, written, list)
+{
+	console.log(`Categories ${written ? 'stored' : '(dry run)'}: ${s.total} releases; by source ${JSON.stringify(s.by_source)}`);
+	console.log(`  ${JSON.stringify(s.by_category)}`);
+	if (list)
+	{
+		for (const r of s.unassigned)
+			console.log(`${r.serials[0] || ''}\t${r.kind}\t${r.title}\t${r.serials.length}`);
+	}
+}
+
 async function main()
 {
 	const [command, arg] = process.argv.slice(2);
@@ -81,11 +94,16 @@ async function main()
 		console.log(`${command === 'build' ? 'Stored' : 'Would store'}: ${res.created} new releases, ${res.changed} changed, ${res.removed} removed ` +
 			`(${((Date.now() - t) / 1000).toFixed(1)}s).`);
 		if (command === 'build')
+		{
 			printLinks(await gamelinks.rebuild(pool, true), true);
+			printCategories(await gamecategories.rebuild(pool, true), true);
+		}
 		return;
 	}
 	if (command === 'links')
 		return printLinks(await gamelinks.rebuild(pool, arg === 'write'), arg === 'write', process.argv.includes('--review'));
+	if (command === 'categories')
+		return printCategories(await gamecategories.rebuild(pool, arg === 'write'), arg === 'write', process.argv.includes('--unassigned'));
 	if (command === 'fetch-wikidata')
 	{
 		console.log(`${await gamelinks.fetchWikidata()} Wikidata items saved to data/wikidata-psp.json.`);
@@ -103,7 +121,7 @@ async function main()
 		console.log('serials by what joined them: ' + src.map(r => `${r.source} ${r.n}`).join(', '));
 		return;
 	}
-	console.log('Usage: tools/gamedb diff | build | show <serial|id|text> | summary | links [write] [--review] | fetch-wikidata');
+	console.log('Usage: tools/gamedb diff | build | show <serial|id|text> | summary | links [write] [--review] | categories [write] [--unassigned] | fetch-wikidata');
 	process.exitCode = 1;
 }
 
