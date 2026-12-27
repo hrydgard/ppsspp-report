@@ -150,37 +150,172 @@ NPUZ00173	shooter	# TIME SOLDIERS
 NPUZ00226	puzzle	# Labyrinth
 NPUZ00237	strategy	# Galcon Labs
 NPUZ00269	puzzle	# THE TREASURES OF MONTEZUMA - MINIS
+SCED01146	fighting	# Tekken 3 (Europe, Australia) (Demo)
+SCES00060	fighting	# Mortal Kombat 3 (Europe) (Track 01)
+SCES00344	platformer	# Crash Bandicoot
+SCES00895	platformer	# Disney's Hercules
 SCES01420	platformer	# Crash Bandicoot™ 3
+SCES01706	racing	# R4PAL
+SCES01753	rhythm	# Um Jammer Lammy (Europe) (En,Fr,De,Es,It)
+SCES02066	shooter	# Ace Combat 3 - Electrosphere (Europe) (En,Fr,De,Es,It)
+SCES02105	racing	# (PS1) CTR Crash Team Racing [PAL] [SCES-02105]
+SCPS10053	adventure	# Yarudora Series Vol. 1: Double Cast
+SCPS10056	adventure	# Yarudora Series Vol.2 - Kisetsu o Dakishimete
+SCPS10084	shooter	# ARK-X
+SCPS10116	racing	# Gran Turismo 2(Plus mod,Disc1 arcade)
+SCPS10119	rpg	# Legend of Dragoon
 SCUS00000	homebrew	# Five Nights at Freddy's 4
 SCUS81818	homebrew	# Five Nights at Freddy's 3 PSP Halloween Edition
+SCUS94163	rpg	# Final Fantasy VII
+SCUS94201	fighting	# Mortal Kombat 3 (USA)( 01)
+SCUS94206	fighting	# Samurai Shodown III - Blades of Blood (USA)
+SCUS94240	stealth	# Syphon Filter (USA)
+SCUS94244	platformer	# Crash Bandicoot - Warped (USA) (Beta) (1998-08-25)
 SCUS94426	racing	# CTR: Crash Team Racing™
+SCUS94454	platformer	# Tomba! 2
+SCUS94491	rpg	# Legend of Dragoon, The
+SCUS94900	platformer	# Crash Bandicoot
 SCUS98729	party	# Buzz!™: Master Quiz
 SLES00000	homebrew	# among us psp
+SLES00531	strategy	# Command & Conquer (France) (Disc 1) (GDI)
+SLES00585	shooter	# Star Wars - Dark Forces (Europe)
+SLES01241	fighting	# Gekido - Urban Fighters
+SLES01349	fighting	# Mortal Kombat 4 (Europe)
+SLES01734	stealth	# Metal Gear Solid
+SLES01792	fighting	# Marvel Super Heroes vs. Street Fighter (Europe)
+SLES02026	action	# Legacy of Kain - Soul Reaver (ES)
+SLES02084	rpg	# Final Fantasy VIII (Spain) (Disc 1)
+SLES02305	fighting	# Marvel vs. Capcom - Clash of Super Heroes (Europe)
+SLES02529	action	# Resident Evil 3 - Nemesis (Europe)
+SLES02532	action	# Resident Evil 3 - Nemesis (Spain)
+SLES02558	action_rpg	# Parasite Eve II
+SLES02619	fighting	# WWF SmackDown! (Europe)
+SLES02754	action_rpg	# Vagrant Story (Europe)
+SLES02762	platformer	# Dracula - A Ressurreicao (Brasil) (Disc 1)
+SLES02967	rpg	# Final Fantasy IX
+SLES02996	racing	# Driver 2 - Back on the Streets
+SLES03262	sports	# UEFA Champions League - Season 2000-2001 (Europe)
+SLES03428	action	# Evil Dead - Hail to the King
 SLFV12020	homebrew	# Super Luigi Fighter - Version 1.0 by luigi2498
 SLFV20020	homebrew	# Super Luigi Fighter - Version 2.0 by luigi2498
 SLMU10701	homebrew	# WWE 2K BY ANTP
 SLPM66374	sports	# World Soccer Winning Eleven 10
+SLPM86023	platformer	# Castlevania  Dracula X – Sinfonia ao Luar -NTSC-BR-
+SLPM86114	stealth	# Metal Gear Solid - Integral
+SLPM86134	simulation	# Mitsumete Knight R Daiboukenhen
+SLPM86135	adventure	# Murder on The Eurasia Express
+SLPM86268	strategy	# Taikou Risshiden III
+SLPM86339	tactical_rpg	# Saiyuki
+SLPM86500	rpg	# Dragon Quest VII
+SLPM86549	adventure	# Tokimeki Memorial 2 Substories Vol.1 - Dancing Summer Vacation
 SLPM86581	puzzle	# Tetris, The [SuperLite 1500 Series]
+SLPM87056	sports	# World Soccer Winning Eleven 2002 (Japan)
+SLPM88501	party	# MGG - Manic Game Girl (Korea)
+SLPS00285	adventure	# Tokyo Shadow
+SLPS00410	adventure	# Nanatsu no Hikan
+SLPS00669	rpg	# Kowloon's Gate (English v1.1)
+SLPS00830	shooter	# Ace Combat 2
+SLPS00858	adventure	# Next King - Koi no Sennen Oukoku (Japan) (Genteiban)
+SLPS00859	adventure	# Next King - Koi no Sennen Oukoku (Japan)
+SLPS00902	homebrew	# Mega Man X4 BASS Mod
 SLPS00950	shooter	# METAL SLUG
+SLPS01001	adventure	# Moonlight Syndrome
+SLPS01003	adventure	# Alice on Borderlines
+SLPS01045	adventure	# Yakata Nightmare Project
+SLPS01057	rpg	# Final Fantasy VII - International
+SLPS01160	rpg	# Xenogears
+SLPS01222	action	# Resident Evil 2
+SLPS01230	action_rpg	# Parasite Eve
+SLPS01290	adventure	# Clock Tower - Ghost Head
+SLPS01300	fighting	# Tekken 3 (Japan Asia)
+SLPS01340	adventure	# Kindaichi Shounen no Jikenbo 2
+SLPS01432	rpg	# Tokyo Majin Gakuen Ken Kaze Tobari
+SLPS01490	action_rpg	# Brave Fencer Musashiden
+SLPS01510	action	# BioHazard 2 - Dual Shock
+SLPS01527	adventure	# Alive
+SLPS01603	adventure	# Serial Experiments Lain
+SLPS01645	adventure	# Sound Novel Evolution 1 - Otogirisou Sosei-Hen
+SLPS01727	tactical_rpg	# 슈퍼로봇대전 F (K v1.48-261003)
 SLPS01762	platformer	# Pepsi-Man
+SLPS01794	adventure	# Kamaitachi no Yoru Tokubetsu-Hen
+SLPS01818	tactical_rpg	# Langrisser IV & V Final Edition
+SLPS01845	adventure	# Sound Novel Evolution 3 - Machi
+SLPS01880	rpg	# Final Fantasy VIII
+SLPS01901	stealth	# Tenchu - Shinobi-Gaisen
 SLPS01951	adventure	# Shizuku [NTSC-J] [SZKPS080]
+SLPS02000	rpg	# Final Fantasy IX
 SLPS02005	shooter	# Macross - The Super Dimension Fortress - Do You Remember Love
 SLPS02020	shooter	# Ace Combat 3 - Electrosphere
 SLPS02074	fighting	# あすか120％ファイナル～BURNING Fest. FINAL～
+SLPS02081	rpg	# LUNAR 2 - ETERNAL BLUE
+SLPS02108	action	# Tron Ni Kobun
+SLPS02300	action	# BioHazard 3 - Last Escape
+SLPS02364	rpg	# Chrono Cross
+SLPS02480	action_rpg	# Parasite Eve II
+SLPS02661	tactical_rpg	# Brigandine - Grand Edition
 SLPS02886	puzzle	# Tetris with Card Captor Sakura - Eternal Heart
 SLPS02964	action	# Kamen Rider V3
+SLPS02993	fighting	# Hokuto no Ken
 SLPS03114	puzzle	# PUYO PUYO BOX
+SLPS03493	action	# Ninpuu Sentai Hurricanger (Japan) (Track 1)
+SLPS03553	strategy	# Naruto - Shinobi no Sato no Jintori Gassen (Japan)
 SLUS00000	homebrew	# K-1 World GP 2005 [NTSC-J] [SLPS-25578]
 SLUS00067	platformer	# CASTLEVANIA - SYMPHONY OF THE NIGHT
+SLUS00077	shooter	# Doom (USA)
+SLUS00213	fighting	# Tekken 2 (USA) (Rev 1)
 SLUS00215	arcade	# Namco Museum® Vol. 1
+SLUS00221	shooter	# Independence Day (USA)
+SLUS00288	shooter	# SLUS_002.88.Contra - Legacy of War
+SLUS00297	shooter	# Star Wars - Dark Forces (USA)
+SLUS00330	fighting	# Mortal Kombat Trilogy (USA) (Rev 1)
 SLUS00402	fighting	# Tekken 3 (USA)
+SLUS00421	action	# Resident Evil 2 (Disc 1)
+SLUS00493	fighting	# Dragon Ball GT - Final Bout (USA)
+SLUS00551	homebrew	# RE1 - Dublado (Nemesis Fandub) (www.romsportugues.com)
+SLUS00561	platformer	# Mega Man X4 (USA)
 SLUS00594	stealth	# Metal Gear™ Solid
 SLUS00626	rpg	# Tales of Destiny
+SLUS00627	fighting	# X-Men vs. Street Fighter (USA)
+SLUS00662	action_rpg	# Parasite Eve
+SLUS00664	rpg	# Xenogears
+SLUS00681	fighting	# Rival Schools - United by Fate
 SLUS00684	action	# Jackie Chan Stuntmaster
 SLUS00707	action	# Silent Hill - Esp-Latino
+SLUS00710	platformer	# Oddworld - Abe's Exoddus
+SLUS00743	rpg	# Monsterseed
+SLUS00747	action	# Resident Evil - Director's Cut - Dual Shock Ver. (USA)
+SLUS00748	action	# Resident Evil 2 - Dual Shock [Leon Disc]
+SLUS00756	action	# Resident Evil 2 - Dual Shock
+SLUS00789	action	# Grand Theft Auto 2 (USA)
+SLUS00793	fighting	# Marvel Super Heroes vs. Street Fighter (USA)
+SLUS00826	racing	# Need for Speed - High Stakes (USA)
+SLUS00845	rpg	# Thousand Arms
+SLUS00846	action	# Grand Theft Auto - Mission Pack 1 - London 1969 (USA)
+SLUS00892	rpg	# Final Fantasy VIII
+SLUS00893	platformer	# Disney-Pixar Toy Story 2 - Buzz Lightyear to the Rescue! (USA) (Rev 1)
+SLUS00900	rpg	# Final Fantasy Anthology - Final Fantasy VI [NTSC-U]
+SLUS00923	action	# Resident Evil 3 - Nemesis (USA)
+SLUS00934	action	# Fighting Force 2 (U)
+SLUS01001	fighting	# Fatal Fury - Wild Ambition (U)
+SLUS01041	rpg	# Chrono Cross
+SLUS01042	action_rpg	# Parasite Eve 2 [Disc1of2] [U] [SLUS-01042]
+SLUS01051	rpg	# Koudelka
+SLUS01068	racing	# NASCAR Rumble (USA)
+SLUS01071	rpg	# Lunar 2 - Eternal Blue Complete
 SLUS01115	party	# Yu-Gi-Oh! Forbidden Memories
+SLUS01144	homebrew	# Bugs Bunny & Taz - Time Busters (BR-USA) (T1.1) (www.romsportugues.com)
+SLUS01156	rpg	# Valkyrie Profile
+SLUS01191	fighting	# Tom and Jerry in House Trap
+SLUS01206	rpg	# Dragon Warrior VII
+SLUS01214	action	# Resident Evil 2 - Dual Shock Ver. (Disc 1) (Leon)
 SLUS01224	homebrew	# Friday Night Funkin
+SLUS01234	homebrew	# Cave Story
+SLUS01242	platformer	# Disney's Donald Duck - Goin' Quackers (USA)
+SLUS01251	homebrew	# Final Fantasy IX Indo
 SLUS01288	sports	# Bowling
+SLUS01355	rpg	# Tales of Destiny II
+SLUS01369	puzzle	# Looney Tunes - Sheep Raider (USA) (En,Fr,Es,Pt)
+SLUS01387	shooter	# Men_in_Black_The_Series_Crashdown_Igames
 SLUS01395	platformer	# Mega Man X6 (USA) (Rev 1)
 SLUS01411	party	# Yu-Gi-Oh! Forbidden Memories
 SLUS01476	fighting	# Capcom vs. SNK - Millennium Fight 2000 Pro
@@ -375,6 +510,7 @@ ULJM06379	adventure	# Satomi Hakkenden: Hamaji Hime no Ki
 ULJM06381	adventure	# Uta no Prince-sama: All Star After Secret
 ULJM06394	adventure	# 宵夜森ノ姫
 ULJM08020	action	# Shin Sangoku Musou 2nd Evolution
+ULJM99922	homebrew	# FIFA-Football games
 ULJP00749	shooter	# ACECOMBAT
 ULJS00096	simulation	# SIMPLE2500シリーズPortable!! Vol.9 THE マイ・タクシー!
 ULJS00101	party	# AI Shougi
