@@ -9,7 +9,8 @@ names the ad hoc pages match (lib/gamenames.js).
 | `aemu_game_db.json` | PPSSPP repo `ext/aemu_postoffice/server_cpp/game_db.json` (AemuPostoffice, GPL-3.0): English names + crosslinks (region variant -> main ID) | copy over when the submodule updates |
 | `gamefaqs.json` | GameFAQs "Release Data" pages saved by hand, parsed into serials + per-region titles (one entry per game) | add pages for games whose regions/re-releases don't join otherwise |
 | `game-families-2021.tsv` | export of the old `game_families` table (previous maintainer's same-game groups, partly hand-made): family id, game id | frozen; used as a join source, see `families_reject` |
-| `game-overrides.json` | hand-kept corrections: `join` (with a note), `keep_apart`, `no_join`, `kind`, `title`, `families_reject` | edit, then `tools/gamedb diff` and `build` |
+| `game-overrides.json` | hand-kept corrections: `join` (with a note), `keep_apart`, `no_join`, `kind`, `title`, `families_reject`, `links` / `no_links` (hand links, wrong automatic links) | edit, then `tools/gamedb diff` and `build` |
+| `wikidata-psp.json` | Wikidata items with platform PSP (CC0): labels, Wikipedia, GameFAQs/MobyGames/IGDB ids, series; matched to releases by title for game_release_links (lib/gamelinks.js) | `tools/gamedb fetch-wikidata`, then `tools/gamedb links write` |
 | `adhoc-aliases.json` | hand-kept here | add names listed as unmatched at the bottom of /adhoc/games |
 
 The other source is the report database's own `games` table (titles the app reports from PARAM.SFO), weighted by report counts.
