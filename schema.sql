@@ -2237,4 +2237,7 @@ CREATE TABLE IF NOT EXISTS game_release_links (
 ALTER TABLE game_releases
 	ADD COLUMN category varchar(16) CHARACTER SET ascii NULL DEFAULT NULL COMMENT 'lib/gamecategories.js CATEGORIES',
 	ADD COLUMN category_source varchar(8) CHARACTER SET ascii NULL DEFAULT NULL COMMENT 'manual, kind, genres, wikidata',
+	ADD COLUMN developer varchar(255) NULL DEFAULT NULL COMMENT 'Wikidata P178, comma-separated',
+	ADD COLUMN publisher varchar(255) NULL DEFAULT NULL COMMENT 'Wikidata P123, comma-separated',
+	ADD COLUMN engine varchar(255) NULL DEFAULT NULL COMMENT 'Wikidata P408 (game engine), comma-separated',
 	ADD KEY category (category);

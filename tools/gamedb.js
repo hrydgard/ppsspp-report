@@ -74,6 +74,7 @@ function printCategories(s, written, list)
 {
 	console.log(`Categories ${written ? 'stored' : '(dry run)'}: ${s.total} releases; by source ${JSON.stringify(s.by_source)}`);
 	console.log(`  ${JSON.stringify(s.by_category)}`);
+	console.log(`  developer known for ${s.with_developer}, publisher for ${s.with_publisher}, engine for ${s.with_engine}`);
 	if (list)
 	{
 		for (const r of s.unassigned)
