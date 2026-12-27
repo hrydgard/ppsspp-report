@@ -1,0 +1,121 @@
+{
+ "_doc": "Hand corrections for the game catalogue. kind: serial -> game|demo|minis|ps1|app|unverified|nonstandard. join: [a, b] pairs that are the same release. keep_apart: [a, b] pairs that must not be joined. no_join: serials never joined to anything. title: serial -> display title for its release. alias: name -> serial (names that nothing else matches). join entries may carry a third element: a note. families_reject: [old game_families root, note] families not used for joins.",
+ "kind": {
+  "ULJM69420": "unverified"
+ },
+ "join": [
+  [
+   "ULES00040",
+   "ULES00041",
+   "Race Driver 2: TOCA (EU) / DTM (DE) / V8 Supercars Australia 2 / Race Driver 2006 (US): one game, regional branding (owner, 2026-12-27)"
+  ],
+  [
+   "ULES00040",
+   "ULES00042",
+   ""
+  ],
+  [
+   "ULES00040",
+   "ULUS10096",
+   ""
+  ],
+  [
+   "ULES00613",
+   "ULES00615",
+   "Race Driver 3 Challenge: TOCA / DTM / V8 Supercars 3 Shootout: one game, regional branding"
+  ],
+  [
+   "ULES00613",
+   "ULES00614",
+   ""
+  ],
+  [
+   "ULUS10295",
+   "ULES00976",
+   "The Simpsons Game: translated European discs (DE/FR/ES/IT), redump titles in the local language"
+  ],
+  [
+   "ULUS10295",
+   "ULES00977",
+   ""
+  ],
+  [
+   "ULUS10295",
+   "ULES00978",
+   ""
+  ],
+  [
+   "ULUS10295",
+   "ULES00979",
+   ""
+  ],
+  [
+   "ULUS10295",
+   "ULAS42115",
+   ""
+  ],
+  [
+   "ULES00814",
+   "ULES00815",
+   "Brian Lara 2007 (EU) / Ricky Ponting 2007 (AU): Pressure Play, one game, regional branding"
+  ],
+  [
+   "ULES00900",
+   "ULES00901",
+   "Spider-Man: Friend or Foe / Freund oder Feind (German disc)"
+  ]
+ ],
+ "keep_apart": [],
+ "no_join": [],
+ "title": {
+  "ULES00040": "TOCA Race Driver 2",
+  "ULES00613": "TOCA Race Driver 3 Challenge"
+ },
+ "alias": {},
+ "families_reject": [
+  [
+   "ULUS10202",
+   "Metal Gear Solid: Portable Ops (US/KR) and Portable Ops+ (ULJM05284) are different games"
+  ],
+  [
+   "ULJS00167",
+   "The Idolmaster SP: Wandering Star / Missing Moon / Perfect Sun are three versions with different content"
+  ],
+  [
+   "NPJH50419",
+   "Nikoli no Sudoku +3 vs the cut-down LITE edition: related, not the same release"
+  ],
+  [
+   "NPJH50387",
+   "Nikoli no Sudoku +3 vs LITE"
+  ],
+  [
+   "ULJM05787",
+   "Nikoli no Sudoku +2 vs LITE"
+  ],
+  [
+   "UCUS98740",
+   "Fat Princess: the ad hoc list keeps the regions apart on purpose (consistent with the aemu rule)"
+  ],
+  [
+   "UCJS10009",
+   "TALKMAN: several different Talkman editions (Talkman, Euro, ...) in one family"
+  ],
+  [
+   "UCUS98715",
+   "NBA 09 vs NPUG70007: NPUG7xxxx looks like a demo ID, not verified"
+  ],
+  [
+   "UCJS10094",
+   "Everybody's Stress Buster / Hot Shots Shorties: the colour packs have different content"
+  ],
+  [
+   "ULKS46050",
+   "DJ Max Portable (KR) vs DJMAX Portable i: not verified to be the same"
+  ],
+  [
+   "ULUS10035",
+   "Namco Museum Battle Collection (US) = the two Japanese volumes combined: a compilation, not the same release"
+  ]
+ ]
+}

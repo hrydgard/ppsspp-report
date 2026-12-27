@@ -1,0 +1,85 @@
+'use strict';
+
+// The game catalogue (lib/gamedb.js).  Run through tools/gamedb, which loads ./config.
+//
+//   tools/gamedb diff               what a rebuild would change (nothing is written)
+//   tools/gamedb build              rebuild and store; prints the changes.  Restart the server afterwards (or wait for the 6-hourly
+//                                   game names refresh) so the ad hoc pages pick it up.
+//   tools/gamedb show <serial|id|text>   a release: serials, kinds, what joined them; text searches titles
+//   tools/gamedb summary            counts by kind and by join source
+//
+// Sources and hand corrections: data/README.md, data/game-overrides.json.
+
+process.env.GAMENAMES_NO_AUTOLOAD = '1';
+const pool = require('../lib/db');
+const gamedb = require('../lib/gamedb');
+
+async function show(arg)
+{
+	let ids = [];
+	if (/^\d+$/.test(arg))
+	{
+		const [[r]] = await pool.query(`SELECT COALESCE(
+			(SELECT id_release FROM game_releases WHERE id_release = :id),
+			(SELECT id_release FROM game_release_redirects WHERE id_old = :id)) AS id`, { id: Number(arg) });
+		if (r && r.id)
+			ids = [r.id];
+		if (r && r.id && r.id != arg)
+			console.log(`#${arg} was merged into #${r.id}`);
+	}
+	else if (/^[A-Za-z]{4}\d{5}/.test(arg))
+	{
+		const [rows] = await pool.query(`SELECT id_release FROM game_release_serials WHERE serial = :s`, { s: arg.substr(0, 9).toUpperCase() });
+		ids = rows.map(r => r.id_release);
+	}
+	else
+	{
+		const [rows] = await pool.query(`SELECT id_release FROM game_releases WHERE title LIKE CONCAT('%', :t, '%') OR title_orig LIKE CONCAT('%', :t, '%')
+			ORDER BY serial_count DESC LIMIT 20`, { t: arg });
+		ids = rows.map(r => r.id_release);
+	}
+	if (!ids.length)
+		console.log('Not found.');
+	for (const id of ids)
+	{
+		const [[rel]] = await pool.query(`SELECT * FROM game_releases WHERE id_release = :id`, { id });
+		const [sers] = await pool.query(`
+			SELECT s.serial, s.kind, s.source, (SELECT MAX(g.title) FROM games AS g WHERE g.id_game LIKE CONCAT(s.serial, '\\_%')) AS reported
+			FROM game_release_serials AS s WHERE s.id_release = :id ORDER BY s.serial`, { id });
+		console.log(`#${rel.id_release} ${rel.title}${rel.title_orig ? ' / ' + rel.title_orig : ''}  [${rel.kind}]`);
+		for (const s of sers)
+			console.log(`    ${s.serial}  ${s.kind.padEnd(13)} ${s.source.padEnd(15)} ${s.reported || ''}`);
+	}
+}
+
+async function main()
+{
+	const [command, arg] = process.argv.slice(2);
+	const t = Date.now();
+	if (command === 'diff' || command === 'build')
+	{
+		const res = await gamedb.rebuild(pool, command === 'build');
+		for (const line of res.lines)
+			console.log(line);
+		console.log(`${res.stats.serials} serials in ${res.stats.releases} releases; joins: ${JSON.stringify(res.stats.joins)}`);
+		console.log(`${command === 'build' ? 'Stored' : 'Would store'}: ${res.created} new releases, ${res.changed} changed, ${res.removed} removed ` +
+			`(${((Date.now() - t) / 1000).toFixed(1)}s).`);
+		return;
+	}
+	if (command === 'show' && arg)
+		return show(process.argv.slice(3).join(' '));
+	if (command === 'summary')
+	{
+		const [kinds] = await pool.query(`SELECT kind, COUNT(*) AS n, SUM(serial_count) AS serials, SUM(serial_count > 1) AS multi
+			FROM game_releases GROUP BY kind ORDER BY n DESC`, null);
+		for (const k of kinds)
+			console.log(`${k.kind.padEnd(14)} ${String(k.n).padStart(5)} releases, ${String(k.serials).padStart(5)} serials, ${k.multi} with several serials`);
+		const [src] = await pool.query(`SELECT source, COUNT(*) AS n FROM game_release_serials GROUP BY source ORDER BY n DESC`, null);
+		console.log('serials by what joined them: ' + src.map(r => `${r.source} ${r.n}`).join(', '));
+		return;
+	}
+	console.log('Usage: tools/gamedb diff | build | show <serial|id|text> | summary');
+	process.exitCode = 1;
+}
+
+main().catch(err => { console.error(err); process.exitCode = 1; }).finally(() => pool.end());

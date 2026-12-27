@@ -2185,3 +2185,33 @@ CREATE TABLE IF NOT EXISTS report_adhoc_game_checks (
 -- Stored per report with only the known keys; NULL when not sent.  Shown on the crash/report pages and in the API.
 ALTER TABLE report_message_reports
 	ADD COLUMN adhoc varchar(255) NULL DEFAULT NULL, ALGORITHM=INSTANT;
+
+-- 2026-12-27: the game catalogue (lib/gamedb.js, tools/gamedb build): releases = one game across regions, re-releases and UMD/PSN
+-- versions; every known product ID ("serial", ULUS10041) belongs to exactly one release.  Ids are stable across rebuilds; ids that
+-- disappear (merged into another release) get a redirect.  Replaces game_families.
+CREATE TABLE IF NOT EXISTS game_releases (
+	id_release int(10) unsigned NOT NULL AUTO_INCREMENT,
+	title varchar(255) NOT NULL,
+	title_orig varchar(255) NULL DEFAULT NULL COMMENT 'Japanese/Asian title when it differs from the display title',
+	kind varchar(16) CHARACTER SET ascii NOT NULL COMMENT 'game, minis, demo, ps3_hd, app, bonus, preproduction, unverified, ps1, nonstandard',
+	key_serial char(9) CHARACTER SET latin1 NOT NULL COMMENT 'The serial that names it: US, EU, JP; disc before PSN',
+	serial_count smallint(5) unsigned NOT NULL,
+	created_at datetime NOT NULL,
+	PRIMARY KEY (id_release)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS game_release_serials (
+	serial char(9) CHARACTER SET latin1 NOT NULL,
+	id_release int(10) unsigned NOT NULL,
+	kind varchar(16) CHARACTER SET ascii NOT NULL,
+	source varchar(16) CHARACTER SET ascii NOT NULL COMMENT 'What joined it: aemu, gamefaqs, redump-title, reported-title, families, override, single',
+	PRIMARY KEY (serial),
+	KEY id_release (id_release)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS game_release_redirects (
+	id_old int(10) unsigned NOT NULL,
+	id_release int(10) unsigned NULL DEFAULT NULL COMMENT 'NULL: its serials are gone',
+	created_at datetime NOT NULL,
+	PRIMARY KEY (id_old)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
