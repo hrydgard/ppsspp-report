@@ -2215,3 +2215,19 @@ CREATE TABLE IF NOT EXISTS game_release_redirects (
 	created_at datetime NOT NULL,
 	PRIMARY KEY (id_old)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2026-12-27: links from releases to other places (lib/gamelinks.js): Wikidata and what it links (Wikipedia, GameFAQs, MobyGames, IGDB),
+-- forum threads.  Rebuilt completely by `tools/gamedb links write` (and after `build`); hand links/suppressions in data/game-overrides.json.
+CREATE TABLE IF NOT EXISTS game_release_links (
+	id_link int(10) unsigned NOT NULL AUTO_INCREMENT,
+	id_release int(10) unsigned NOT NULL,
+	type varchar(16) CHARACTER SET ascii NOT NULL COMMENT 'wikidata, wikipedia, gamefaqs, mobygames, igdb, forum',
+	subtype varchar(16) CHARACTER SET ascii NULL DEFAULT NULL COMMENT 'forum: compat, cheats, textures, adhoc, discussion',
+	target varchar(255) NOT NULL COMMENT 'URL; Wikidata Q-id; forum thread id',
+	label varchar(255) NULL DEFAULT NULL COMMENT 'thread subject, item label',
+	source varchar(16) CHARACTER SET ascii NOT NULL COMMENT 'wikidata, forum-serial, forum-title, manual',
+	views int(10) unsigned NULL DEFAULT NULL COMMENT 'forum thread views when built',
+	updated_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id_link),
+	KEY id_release (id_release)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

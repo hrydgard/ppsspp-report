@@ -7,12 +7,15 @@
 //                                   game names refresh) so the ad hoc pages pick it up.
 //   tools/gamedb show <serial|id|text>   a release: serials, kinds, what joined them; text searches titles
 //   tools/gamedb summary            counts by kind and by join source
+//   tools/gamedb links [write]      recompute links (Wikidata, forum threads); without "write" only counts
+//   tools/gamedb fetch-wikidata     refresh data/wikidata-psp.json from query.wikidata.org (then links write)
 //
 // Sources and hand corrections: data/README.md, data/game-overrides.json.
 
 process.env.GAMENAMES_NO_AUTOLOAD = '1';
 const pool = require('../lib/db');
 const gamedb = require('../lib/gamedb');
+const gamelinks = require('../lib/gamelinks');
 
 async function show(arg)
 {
@@ -52,6 +55,19 @@ async function show(arg)
 	}
 }
 
+function printLinks(s, written, review)
+{
+	console.log(`Links: ${s.links} ${written ? 'stored' : 'would be stored'}; by type ${JSON.stringify(s.by_type)}`);
+	console.log(`  Wikidata: ${s.wikidata_releases} releases matched one-to-one; ${s.wikidata_review.length} ambiguous (tools/gamedb links --review)`);
+	console.log(s.forum_error ? `  Forum threads: not read (${s.forum_error})` : `  Forum threads: ${JSON.stringify(s.forum)}`);
+	console.log(`  Manual: ${s.manual}, suppressed: ${s.suppressed}`);
+	if (review)
+	{
+		for (const r of s.wikidata_review)
+			console.log(`  review: release #${r.rel.id_release} ${r.rel.title} [${r.rel.serials.map(x => x.serial).join(' ')}] <-> ${r.items.join(' ')}`);
+	}
+}
+
 async function main()
 {
 	const [command, arg] = process.argv.slice(2);
@@ -64,6 +80,15 @@ async function main()
 		console.log(`${res.stats.serials} serials in ${res.stats.releases} releases; joins: ${JSON.stringify(res.stats.joins)}`);
 		console.log(`${command === 'build' ? 'Stored' : 'Would store'}: ${res.created} new releases, ${res.changed} changed, ${res.removed} removed ` +
 			`(${((Date.now() - t) / 1000).toFixed(1)}s).`);
+		if (command === 'build')
+			printLinks(await gamelinks.rebuild(pool, true), true);
+		return;
+	}
+	if (command === 'links')
+		return printLinks(await gamelinks.rebuild(pool, arg === 'write'), arg === 'write', process.argv.includes('--review'));
+	if (command === 'fetch-wikidata')
+	{
+		console.log(`${await gamelinks.fetchWikidata()} Wikidata items saved to data/wikidata-psp.json.`);
 		return;
 	}
 	if (command === 'show' && arg)
@@ -78,7 +103,7 @@ async function main()
 		console.log('serials by what joined them: ' + src.map(r => `${r.source} ${r.n}`).join(', '));
 		return;
 	}
-	console.log('Usage: tools/gamedb diff | build | show <serial|id|text> | summary');
+	console.log('Usage: tools/gamedb diff | build | show <serial|id|text> | summary | links [write] [--review] | fetch-wikidata');
 	process.exitCode = 1;
 }
 
