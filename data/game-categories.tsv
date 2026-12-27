@@ -1,6 +1,6 @@
 # Hand-assigned categories (lib/gamecategories.js), for releases the other sources (old genre tags, Wikidata) leave without one,
 # or to correct them. One line per release (any of its serials): serial <tab> category <tab> # title.
-# Categories: action action_rpg rpg strategy fighting racing sports shooter platformer puzzle rhythm adventure simulation party app homebrew
+# Categories: action action_rpg rpg tactical_rpg strategy stealth arcade fighting racing sports shooter platformer puzzle rhythm adventure simulation party app homebrew
 # First filled 2026-12-27 by Claude from the titles (games without old genre tags or a Wikidata genre); correct freely.
 NPEG00012	app	# Digital Comics
 NPEH00001	puzzle	# The Cryptics
@@ -62,7 +62,7 @@ NPJH00095	adventure	# 探偵オペラ ミルキィホームズ 1.5 ～第２話�
 NPJH00096	adventure	# 探偵オペラ ミルキィホームズ 1.5 ～第３話「呪われし魔剣」
 NPJH00097	adventure	# 探偵オペラ ミルキィホームズ 1.5 ～第４話「アダムの涙」
 NPJH00098	adventure	# 探偵オペラ ミルキィホームズ 1.5 ～第５話「女王からの誘い」
-NPJH00104	action	# アーケード・エッセンシャルズ
+NPJH00104	arcade	# アーケード・エッセンシャルズ
 NPJH00121	adventure	# 探偵オペラ ミルキィホームズ 1.5 ～第６話「ビハインド・ザ・マスク」
 NPJH00134	app	# GOD EATER BURST GE2引き継ぎデータチェッカー
 NPJH50109	action_rpg	# ぐるみん スーパープライス
@@ -79,7 +79,7 @@ NPJH50656	adventure	# 上吧！噗露喵们 Portable ～夺回吧！爱和正义
 NPJH50682	adventure	# ココロコネクト ヨチランダム
 NPJH50689	adventure	# MISSINGPARTS the TANTEI stories Complete
 NPJH50711	adventure	# 水平線まで何マイル？ - ORIGINAL FLIGHT -
-NPJH50719	rpg	# ウルトラマン　オールスタークロニクル
+NPJH50719	tactical_rpg	# ウルトラマン　オールスタークロニクル
 NPJH50816	rpg	# エルミナージュⅢ　ＤＬ
 NPJH50834	adventure	# アラビアンズ・ダウト
 NPJH50836	adventure	# 俺の彼女のウラオモテ ～Pure Sweet Heart～
@@ -172,9 +172,9 @@ SLPS02964	action	# Kamen Rider V3
 SLPS03114	puzzle	# PUYO PUYO BOX
 SLUS00000	homebrew	# K-1 World GP 2005 [NTSC-J] [SLPS-25578]
 SLUS00067	platformer	# CASTLEVANIA - SYMPHONY OF THE NIGHT
-SLUS00215	action	# Namco Museum® Vol. 1
+SLUS00215	arcade	# Namco Museum® Vol. 1
 SLUS00402	fighting	# Tekken 3 (USA)
-SLUS00594	action	# Metal Gear™ Solid
+SLUS00594	stealth	# Metal Gear™ Solid
 SLUS00626	rpg	# Tales of Destiny
 SLUS00684	action	# Jackie Chan Stuntmaster
 SLUS00707	action	# Silent Hill - Esp-Latino
@@ -186,7 +186,7 @@ SLUS01411	party	# Yu-Gi-Oh! Forbidden Memories
 SLUS01476	fighting	# Capcom vs. SNK - Millennium Fight 2000 Pro
 SLUS20909	platformer	# Crash Twinsanity
 UCAS31301	homebrew	# Forgotten Building [AvgMaker(PSPv0.72)]
-UCAS40027	rpg	# Shinki Gensou: SSII Unlimited Side
+UCAS40027	tactical_rpg	# Shinki Gensou: SSII Unlimited Side
 UCAS40089	action_rpg	# Tiandi Zhi Men
 UCAS40097	puzzle	# Bubble Bobble: Magical Tower Daisakusen
 UCAS40114	racing	# F1 06 Portable
@@ -382,12 +382,12 @@ ULJS00104	app	# みんなの地図2
 ULJS00110	adventure	# Hayarigami Portable: Keishichou Kaii Jiken File
 ULJS00140	app	# Minna no Chizu 3 (Disc 2)
 ULJS00163	adventure	# 夢想灯籠
-ULJS00182	strategy	# Makai Senki Disgaea 2 Portable
+ULJS00182	tactical_rpg	# Makai Senki Disgaea 2 Portable
 ULJS00197	adventure	# 西村京太郎トラベルミステリー悪逆の季節
 ULJS00216	adventure	# Amagoushi no Yakata Portable: Ichiyanagi Nagomu, Saisho no Junan
 ULJS00223	action	# Macross Ultimate Frontier
 ULJS00240	fighting	# Mahou Shoujo Lyrical Nanoha A's Portable: The Battle of Aces
-ULJS00243	strategy	# La Pucelle: Ragnarok
+ULJS00243	tactical_rpg	# La Pucelle: Ragnarok
 ULJS00247	adventure	# Koori no Haka: Ichiyanagi Nagomu, 3-dome no Junan
 ULJS00257	fighting	# Katekyoo Hitman Reborn! Kizuna no Tag Battle
 ULJS00271	adventure	# ひめひび　続！二学期　ぽーたぶる
@@ -396,10 +396,10 @@ ULJS00277	adventure	# Vitamin Z Revolution
 ULJS00278	adventure	# VitaminZ Revolution
 ULJS00283	party	# We Love JUGGLER
 ULJS00292	rpg	# Hagane no Renkinjutsushi: Yakusoku no Hi e
-ULJS00303	rpg	# Summon Night 3
-ULJS00308	strategy	# Venus & Braves: Majo to Megami to Horobi no Yogen
+ULJS00303	tactical_rpg	# Summon Night 3
+ULJS00308	tactical_rpg	# Venus & Braves: Majo to Megami to Horobi no Yogen
 ULJS00309	party	# Daito Giken Koushiki Pachi-Slot Simulator: Ossu! Misao, Maguro Densetsu Portable
-ULJS00313	rpg	# Twinkle Crusaders Starlit Brave
+ULJS00313	tactical_rpg	# Twinkle Crusaders Starlit Brave
 ULJS00325	adventure	# VitaminX Evolution Plus
 ULJS00326	party	# Sengoku Efuda Yuugi: Hototogisu Tairan
 ULJS00334	adventure	# 維新恋華　龍馬外伝　初回生産版
@@ -410,7 +410,7 @@ ULJS00346	adventure	# Vitamin X to Z
 ULJS00347	adventure	# VitaminXtoZ
 ULJS00353	adventure	# Toaru Kagaku no Railgun
 ULJS00355	action	# Gachitora! Abarenbou Kyoushi in High School
-ULJS00375	rpg	# Summon Night 4
+ULJS00375	tactical_rpg	# Summon Night 4
 ULJS00378	adventure	# PhotoKano
 ULJS00389	action_rpg	# Toriko: Gourmet Survival
 ULJS00393	action	# Gundam Memories: Tatakai no Kioku
@@ -435,14 +435,14 @@ ULJS00520	adventure	# 探偵オペラ　ミルキィホームズ　２
 ULJS00523	sports	# Kuroko no Baske: Kiseki no Game
 ULJS00532	adventure	# AKB1-149: Ren'ai Sousenkyo (Game Disc)
 ULJS00533	adventure	# AKB1-149: Ren'ai Sousenkyo (Data Install Senyou Disc)
-ULJS00536	strategy	# SD Gundam GGeneration Overworld
+ULJS00536	tactical_rpg	# SD Gundam GGeneration Overworld
 ULJS00544	rhythm	# The Idolmaster Shiny Festa: Honey Sound
 ULJS00545	rhythm	# The Idolmaster Shiny Festa: Groovy Tune
 ULJS00546	rhythm	# The Idolmaster Shiny Festa: Funky Note
 ULJS00547	rpg	# Fushigi no Dungeon: Fuurai no Shiren 4 Plus: Kami no Hitomi to Akuma no Heso
 ULJS00559	party	# Gintama no Sugoroku
 ULJS00560	adventure	# VitaminZ Graduation
-ULJS00564	rpg	# Ultraman All-Star Chronicle
+ULJS00564	tactical_rpg	# Ultraman All-Star Chronicle
 ULJS00566	adventure	# Sakura-sou no Pet na Kanojo
 ULJS00570	adventure	# STORM LOVER 2nd（初回生産版）
 ULJS00587	adventure	# 楽園男子
@@ -455,7 +455,7 @@ ULJS99999	action	# プリニー
 ULKS00069	homebrew	# ウルトラマン Ultraman ORB. �
 ULKS46016	shooter	# Coded Gun
 ULKS46082	app	# Oh's Talk English (Disc 1)
-ULKS46089	strategy	# SDガンダム GGENERATION-PORTABLE
+ULKS46089	tactical_rpg	# SDガンダム GGENERATION-PORTABLE
 ULKS46098	app	# JOO&RYU TOEIC LC DISC1
 ULKS46249	sports	# Pro Yagu Spirits 2010
 ULKS46255	sports	# Silhwang Powerful Pro Yagu 2010
