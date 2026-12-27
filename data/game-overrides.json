@@ -123,6 +123,86 @@
    "ULJS00065",
    "ULKS46089",
    "SD Gundam GGeneration Portable: JP + Korea"
+  ],
+  [
+   "NPEH00165",
+   "NPUH10195",
+   "Brandish: The Dark Revenant EU + US PSN"
+  ],
+  [
+   "NPJH00091",
+   "NPEZ00365",
+   "Bunny Dodge: JP + EU minis"
+  ],
+  [
+   "NPJH00091",
+   "NPUZ00229",
+   "Bunny Dodge: JP + US minis"
+  ],
+  [
+   "UCUS98618",
+   "UCUS98764",
+   "Daxter: second US ID"
+  ],
+  [
+   "NPUH10125",
+   "ULJM06133",
+   "Final Fantasy III: PSN + JP disc"
+  ],
+  [
+   "NPEZ00444",
+   "NPEZ00469",
+   "Jetpack Joyride minis"
+  ],
+  [
+   "NPEZ00444",
+   "NPEZ00470",
+   "Jetpack Joyride minis"
+  ],
+  [
+   "NPEZ00444",
+   "NPUZ00292",
+   "Jetpack Joyride minis EU + US"
+  ],
+  [
+   "NPEZ00087",
+   "NPEZ00306",
+   "Pac-Man CE minis"
+  ],
+  [
+   "NPEZ00087",
+   "NPEZ00309",
+   "Pac-Man CE minis"
+  ],
+  [
+   "UCUS98711",
+   "UCJP00135",
+   "Patapon: extra JP ID"
+  ],
+  [
+   "NPEZ00093",
+   "NPUZ00003",
+   "Tetris minis EU + US"
+  ],
+  [
+   "NPEZ00134",
+   "NPUZ00052",
+   "Young Thor minis EU + US"
+  ],
+  [
+   "NPEZ00134",
+   "NPJH00070",
+   "Young Thor: JP PSN"
+  ],
+  [
+   "NPHZ00016",
+   "NPUZ00018",
+   "Yummy Yummy Cooking Jam minis"
+  ],
+  [
+   "NPHZ00016",
+   "NPEZ00094",
+   "Yummy Yummy Cooking Jam minis"
   ]
  ],
  "keep_apart": [],
@@ -176,6 +256,22 @@
   [
    "ULUS10035",
    "Namco Museum Battle Collection (US) = the two Japanese volumes combined: a compilation, not the same release"
+  ]
+ ],
+ "links": [
+  [
+   "ULJS00352",
+   "forum",
+   "1990",
+   "Dai-2-Ji Super Robot Taisen Z",
+   "compat"
+  ],
+  [
+   "ULJS00460",
+   "forum",
+   "1990",
+   "Dai-2-Ji Super Robot Taisen Z",
+   "compat"
   ]
  ]
 }
