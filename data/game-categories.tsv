@@ -1,0 +1,471 @@
+# Hand-assigned categories (lib/gamecategories.js), for releases the other sources (old genre tags, Wikidata) leave without one,
+# or to correct them. One line per release (any of its serials): serial <tab> category <tab> # title.
+# Categories: action action_rpg rpg strategy fighting racing sports shooter platformer puzzle rhythm adventure simulation party app homebrew
+# First filled 2026-12-27 by Claude from the titles (games without old genre tags or a Wikidata genre); correct freely.
+NPEG00012	app	# Digital Comics
+NPEH00001	puzzle	# The Cryptics
+NPEH00014	action	# DYNASTY WARRIORS Vol.2
+NPEH00038	sports	# DEAD OR ALIVE Paradise
+NPEH00050	shooter	# ALPHA MISSION II
+NPEH00051	fighting	# SAMURAI SHODOWN
+NPEH00052	fighting	# THE KING OF FIGHTERS '94
+NPEH00055	platformer	# MAGICIAN LORD
+NPEH00058	sports	# Super Sidekicks
+NPEH00090	shooter	# SHOCK TROOPERS
+NPEH00095	fighting	# WORLD HEROES
+NPEH00122	action	# Dragon's Lair
+NPEH00132	action	# BlazingSoulsAccelate
+NPEH00165	action_rpg	# Brandish The Dark Revenant
+NPEZ00026	sports	# Championship Manager 2010
+NPEZ00049	action	# Thera - Dark Warrior PANDOS2PLAY
+NPEZ00054	sports	# Arcade Airhockey & Bowling
+NPEZ00128	puzzle	# MOTS CROISÉS
+NPEZ00136	action	# CRIME SPREE
+NPEZ00190	sports	# WORLD PING PONG CHAMPIONSHIP
+NPEZ00191	shooter	# FREE SHOT FRENZY
+NPEZ00299	puzzle	# greenTechPLUS+
+NPEZ00313	shooter	# Metara
+NPEZ00324	shooter	# EXTRACTION POINT: ALIEN SHOOTOUT
+NPEZ00339	puzzle	# The Treasures Of Montezuma
+NPHG00042	platformer	# Jak & Daxter®: The Lost Frontier™
+NPHH00056	simulation	# 蘭島物語 レアランドストーリー 少女の約定
+NPHH00069	sports	# 판타지 골프 팡야 포터블 체험판
+NPHH00326	sports	# 実況パワフルプロ野球２０１１
+NPHH00338	sports	# Professional Baseball Spirits 2012
+NPHZ00016	simulation	# YUMMY YUMMY COOKING JAM
+NPJB40002	rhythm	# けいおん！　放課後ライブ！！　HD Ver.
+NPJG00005	simulation	# まいにちいっしょ ポータブル
+NPJG00011	platformer	# LocoRoco® 2
+NPJG00080	fighting	# 人気プロレスラー
+NPJG00081	simulation	# ひよこ鑑定
+NPJG00083	sports	# みんなのＧＯＬＦ場ボール拾い
+NPJG00086	action	# 空手ライフ
+NPJG00088	rhythm	# 無事ロックフェスティバル
+NPJG00089	action	# だんご三姉妹
+NPJG00110	sports	# Double Smash
+NPJG00111	shooter	# SAVE THE EARTH
+NPJG00112	action	# くのいち伝説
+NPJG00113	puzzle	# N.U.M.
+NPJG00117	simulation	# ピヨタマ
+NPJH00022	adventure	# 乃木坂春香の秘密　同人誌、はじめました。　第二巻
+NPJH00025	adventure	# 乃木坂春香の秘密　同人誌、はじめました。　第五巻
+NPJH00055	app	# 美人時計ポータブル
+NPJH00057	party	# 対戦チェス
+NPJH00059	party	# いつものリバーシ
+NPJH00060	party	# いつもの花札
+NPJH00061	party	# いつもの将棋
+NPJH00062	party	# いつもの大富豪
+NPJH00072	shooter	# 対戦銀ダン シューティング
+NPJH00081	puzzle	# フェーディング・シャドウ
+NPJH00091	action	# Bunny Dodge
+NPJH00095	adventure	# 探偵オペラ ミルキィホームズ 1.5 ～第２話「中華街の黄金鏡」
+NPJH00096	adventure	# 探偵オペラ ミルキィホームズ 1.5 ～第３話「呪われし魔剣」
+NPJH00097	adventure	# 探偵オペラ ミルキィホームズ 1.5 ～第４話「アダムの涙」
+NPJH00098	adventure	# 探偵オペラ ミルキィホームズ 1.5 ～第５話「女王からの誘い」
+NPJH00104	action	# アーケード・エッセンシャルズ
+NPJH00121	adventure	# 探偵オペラ ミルキィホームズ 1.5 ～第６話「ビハインド・ザ・マスク」
+NPJH00134	app	# GOD EATER BURST GE2引き継ぎデータチェッカー
+NPJH50109	action_rpg	# ぐるみん スーパープライス
+NPJH50191	strategy	# 現代大戦略 ～一触即発・軍事バランス崩壊～
+NPJH50215	adventure	# 東京鬼祓師　鴉乃杜學園奇譚
+NPJH50249	adventure	# THE 悪魔ハンターズ～ヱクソシスター～
+NPJH50339	adventure	# 乃木坂春香の秘密　同人誌、はじめました。
+NPJH50508	adventure	# 萝球社！
+NPJH50539	action	# 真・三國無双５ Empires
+NPJH50581	rpg	# PERSONA2 罰
+NPJH50654	adventure	# AKB1/149 恋愛総選挙 ゲームDISC
+NPJH50655	adventure	# AKB1/149 恋愛総選挙 データインストール専用DISC
+NPJH50656	adventure	# 上吧！噗露喵们 Portable ～夺回吧！爱和正义和希望的罐头～
+NPJH50682	adventure	# ココロコネクト ヨチランダム
+NPJH50689	adventure	# MISSINGPARTS the TANTEI stories Complete
+NPJH50711	adventure	# 水平線まで何マイル？ - ORIGINAL FLIGHT -
+NPJH50719	rpg	# ウルトラマン　オールスタークロニクル
+NPJH50816	rpg	# エルミナージュⅢ　ＤＬ
+NPJH50834	adventure	# アラビアンズ・ダウト
+NPJH50836	adventure	# 俺の彼女のウラオモテ ～Pure Sweet Heart～
+NPJH50862	adventure	# ロミオ＆ジュリエット
+NPJH50867	adventure	# 越えざるは紅い花　大河は未来を紡ぐ
+NPJH50886	adventure	# 大正鬼譚~言ノ葉櫻~
+NPJH50900	adventure	# 明治東亰恋伽 トワヰライト・キス
+NPJH60005	app	# 電撃ガンパレード・マーチ　復刻版
+NPJH60006	app	# モンスターハンターポータブル 3rd モンスターデータ知識書
+NPJH60013	app	# 『モンスターハンター』プレイ漫画　モンハン持ちができません。
+NPJH60017	app	# ?????????????
+NPJH60019	app	# ?????????????vol.1???????????
+NPJH60023	app	# 電撃シェルノサージュ増刊号Vol.3『音楽と記憶の研究所　第２研究室』
+NPJH60027	app	# ??????????Vol.3
+NPJH60029	app	# エスカ＆ロジ―のアトリエ～黄昏の空の錬金術士～黄昏の世界の記録Vol.1
+NPJH60031	app	# エスカ＆ロジーのアトリエ～黄昏の空の錬金術士～黄昏の世界の記録Vol.2
+NPJH60032	app	# エスカ＆ロジーのアトリエ～黄昏の空の錬金術士～黄昏の世界の記録Vol.3
+NPJH60033	app	# ??????????Vol.5
+NPJH60035	app	# ??????????Vol.6
+NPJH60038	app	# ??????????Vol.8
+NPJH70010	fighting	# 龍虎の拳
+NPJH70011	sports	# BASEBALL STARS 2
+NPJH70012	fighting	# THE KING OF FIGHTERS '95
+NPJH70014	shooter	# ショックトルーパーズ
+NPJJ30004	platformer	# 高橋名人の新冒険島
+NPJJ30005	rpg	# 邪聖剣ネクロマンサー
+NPJJ30009	sports	# パワースポーツ
+NPJJ30010	sports	# パワーリーグ4
+NPJJ30012	platformer	# PC原人
+NPJJ30013	action_rpg	# ダンジョンエクスプローラーⅡ
+NPJJ30017	platformer	# PC原人3
+NPJJ30018	action	# THE 功夫
+NPJJ30019	party	# エイリアンクラッシュ
+NPJJ30025	shooter	# バトルエース
+NPJJ30028	action_rpg	# ニュートピアⅡ
+NPJJ30029	rpg	# 天外魔境 ZIRIA
+NPJJ30030	shooter	# 沙羅曼蛇
+NPJJ30035	rpg	# 弁慶外伝
+NPJJ30036	rpg	# 天外魔境Ⅱ MANJI MARU
+NPJJ30039	action_rpg	# イースⅢ Wanderers from Ys
+NPJJ30043	shooter	# 超兄貴
+NPJJ30045	action_rpg	# ダブルダンジョン
+NPJJ30046	action	# 改造町人シュビビンマン
+NPJJ30047	action	# 改造町人シュビビンマン2
+NPJJ30054	platformer	# チキチキボーイズ®
+NPJJ30059	action	# 改造町人シュビビンマン3
+NPJW00001	app	# コミックリーダー
+NPUF30008	party	# ALIEN CRUSH
+NPUF30009	action_rpg	# NEUTOPIA
+NPUF30013	sports	# WORLD SPORTS COMPETITION
+NPUF30052	action	# SPLATTERHOUSE
+NPUG80161	app	# TALKMAN TRAVEL ROME
+NPUG80162	app	# TALKMAN TRAVEL PARIS
+NPUH00000	homebrew	# VHBL
+NPUH10037	puzzle	# CRIMSON ROOM Reverse
+NPUH10047	homebrew	# TEKKEN 8 NEXTGEN S6 V 2.0 EDITION BY YED
+NPUH50276	fighting	# Ys vs. Trails in the Sky: Alternative Saga
+NPUW00003	app	# ESRB Video Game Ratings Guide
+NPUZ00056	shooter	# THETERMINATOR
+NPUZ00065	puzzle	# Sneezies
+NPUZ00083	racing	# Burnin' Rubber
+NPUZ00094	shooter	# Rocks 'n Rockets
+NPUZ00149	shooter	# VANGUARD II
+NPUZ00160	action	# P.O.W.
+NPUZ00162	shooter	# PREHISTORIC ISLE
+NPUZ00166	sports	# TOUCHDOWN FEVER
+NPUZ00173	shooter	# TIME SOLDIERS
+NPUZ00226	puzzle	# Labyrinth
+NPUZ00237	strategy	# Galcon Labs
+NPUZ00269	puzzle	# THE TREASURES OF MONTEZUMA - MINIS
+SCES01420	platformer	# Crash Bandicoot™ 3
+SCUS00000	homebrew	# Five Nights at Freddy's 4
+SCUS81818	homebrew	# Five Nights at Freddy's 3 PSP Halloween Edition
+SCUS94426	racing	# CTR: Crash Team Racing™
+SCUS98729	party	# Buzz!™: Master Quiz
+SLES00000	homebrew	# among us psp
+SLFV12020	homebrew	# Super Luigi Fighter - Version 1.0 by luigi2498
+SLFV20020	homebrew	# Super Luigi Fighter - Version 2.0 by luigi2498
+SLMU10701	homebrew	# WWE 2K BY ANTP
+SLPM66374	sports	# World Soccer Winning Eleven 10
+SLPM86581	puzzle	# Tetris, The [SuperLite 1500 Series]
+SLPS00950	shooter	# METAL SLUG
+SLPS01762	platformer	# Pepsi-Man
+SLPS01951	adventure	# Shizuku [NTSC-J] [SZKPS080]
+SLPS02005	shooter	# Macross - The Super Dimension Fortress - Do You Remember Love
+SLPS02020	shooter	# Ace Combat 3 - Electrosphere
+SLPS02074	fighting	# あすか120％ファイナル～BURNING Fest. FINAL～
+SLPS02886	puzzle	# Tetris with Card Captor Sakura - Eternal Heart
+SLPS02964	action	# Kamen Rider V3
+SLPS03114	puzzle	# PUYO PUYO BOX
+SLUS00000	homebrew	# K-1 World GP 2005 [NTSC-J] [SLPS-25578]
+SLUS00067	platformer	# CASTLEVANIA - SYMPHONY OF THE NIGHT
+SLUS00215	action	# Namco Museum® Vol. 1
+SLUS00402	fighting	# Tekken 3 (USA)
+SLUS00594	action	# Metal Gear™ Solid
+SLUS00626	rpg	# Tales of Destiny
+SLUS00684	action	# Jackie Chan Stuntmaster
+SLUS00707	action	# Silent Hill - Esp-Latino
+SLUS01115	party	# Yu-Gi-Oh! Forbidden Memories
+SLUS01224	homebrew	# Friday Night Funkin
+SLUS01288	sports	# Bowling
+SLUS01395	platformer	# Mega Man X6 (USA) (Rev 1)
+SLUS01411	party	# Yu-Gi-Oh! Forbidden Memories
+SLUS01476	fighting	# Capcom vs. SNK - Millennium Fight 2000 Pro
+SLUS20909	platformer	# Crash Twinsanity
+UCAS31301	homebrew	# Forgotten Building [AvgMaker(PSPv0.72)]
+UCAS40027	rpg	# Shinki Gensou: SSII Unlimited Side
+UCAS40089	action_rpg	# Tiandi Zhi Men
+UCAS40097	puzzle	# Bubble Bobble: Magical Tower Daisakusen
+UCAS40114	racing	# F1 06 Portable
+UCAS40134	racing	# Saru! Get You! Piposaru Racer
+UCAS40158	puzzle	# Mawaskes: Based on Carton-kun
+UCAS40161	rpg	# Wild Arms: Crossfire
+UCAS40162	rpg	# Dragoneer's Aria: Ryu ga Nemuru Made
+UCAS40175	simulation	# Jet de Go! Pocket
+UCAS40176	strategy	# Chronicle of Dungeon Maker
+UCAS40192	simulation	# MyStylist®
+UCAS40269	fighting	# Shin Seiki Evangelion: Battle Orchestra Portable
+UCAS40277	action	# Samurai Dou 2 Portable
+UCAS40278	puzzle	# Minna no Sukkiri
+UCES01208	party	# Buzz! Brain of Switzerland
+UCJB98012	app	# Chotto Shot Edit
+UCJP00135	rhythm	# PATAPON
+UCJS10000	homebrew	# PocketGameMaker(v0.8.3)
+UCJS10050	app	# TALKMAN式 しゃべリンガル英会話
+UCJS10056	sports	# Minna no Golf-jou Vol. 1 (Disc 2)
+UCJS10059	sports	# みんなのＧＯＬＦ場　Vol.1　DISC 2
+UCJS10095	adventure	# Boku no Natsuyasumi 4: Setouchi Shounen Tanteidan: Boku to Himitsu no Chizu
+UCJS10111	adventure	# Boku no Natsuyasumi Portable 2: Nazo Nazo Shimai to Chinbotsusen no Himitsu!
+UCJS10145	adventure	# The Memories of Spiral Riverside
+UCJS10201	adventure	# eden*
+UCJS18013	adventure	# Boku no Natsuyasumi Portable: Mushi Mushi Hakase to Teppen-yama no Himitsu!!
+UCJS18018	app	# TalkMan
+UCJS70001	adventure	# WA2_IC_PORTABLE
+UCKS45082	puzzle	# Echochrome: Muhan Hoerang
+UCKS45092	action	# Ikuze! Gen-san: Yuuyake Daiku Monogatari
+UCKS45149	rpg	# Zettai Hero Kaizou Keikaku
+UCMM10024	homebrew	# P3rdML Mod Man
+UCUS94341	party	# Hilton Garden Inn: Ultimate Team Play
+UCUS98764	platformer	# Daxter
+ULAS42049	adventure	# Sakura Taisen 1 & 2
+ULAS42236	sports	# 実況パワフルプロ野球２０１０
+ULAS42293	adventure	# Evangelion Shin Gekijou-ban: 3nd Impact
+ULES00517	party	# Kazook
+ULES00664	action	# DreamWorks Vecinos Invasores: Hammy Enloquece
+ULES00712	party	# Chi Vuol Essere Milionario? Party Edition
+ULES00983	party	# Telly Addicts
+ULES01248	action	# Diabolik: The Original Sin
+ULES01258	action	# Disney/Pixar Up: Altamente!
+ULES01302	simulation	# Cover Girl
+ULJM05211	simulation	# Densha de Go! Pocket: Osaka Kanjousen-hen
+ULJM05231	simulation	# ぼくは航空管制官　エアポートヒーロー新千歳
+ULJM05250	app	# 目で右脳を鍛える　速読術ポータブル
+ULJM05288	party	# 麻雀覇王ポータブル 段級バトル
+ULJM05298	action_rpg	# STAROCEAN First Departure
+ULJM05328	adventure	# Mystereet Portable: Yasogami Kaoru no Chousen!
+ULJM05398	strategy	# Sangokushi VIII
+ULJM05407	puzzle	# ドラゴンダンス
+ULJM05428	adventure	# 金色のコルダ２ f
+ULJM05453	simulation	# Boku wa Koukuu Kanseikan: Airport Hero Shinchitose
+ULJM05455	simulation	# 競馬通2ポータブル
+ULJM05485	adventure	# ToHeart 2 Portable
+ULJM05486	adventure	# ToHeart PORTABLE
+ULJM05509	adventure	# Hakuouki Portable
+ULJM05512	adventure	# Shadow of Destiny
+ULJM05518	sports	# J.League Pro Soccer Club o Tsukurou! 6: Pride of J
+ULJM05528	adventure	# Taishou Yakyuu Musume.: Otome-tachi no Seishun Nikki
+ULJM05532	adventure	# R.U.R.U.R -petit prince-
+ULJM05539	puzzle	# Puyo Puyo 7
+ULJM05556	party	# Saki Portable
+ULJM05569	adventure	# Kin'iro no Corda
+ULJM05582	adventure	# 暁のアマネカと蒼い巨神
+ULJM05594	adventure	# Memories Off: Sorekara
+ULJM05625	adventure	# Yoake Mae Yori Ruriiro na Portable
+ULJM05631	sports	# Pro Yakyuu Spirits 2010
+ULJM05635	adventure	# 恋する乙女と守護の楯 Portable
+ULJM05638	adventure	# Tokyo Mono Harashi: Karasu no Mori Gakuen Kitan
+ULJM05647	adventure	# Otome wa Oanesama Boku ni Koi Shiteru Portable
+ULJM05649	shooter	# Zero Pilot: Daisanji Sekai Taisen 1946
+ULJM05654	adventure	# もっとＮＵＧＡ-ＣＥＬ!
+ULJM05656	adventure	# 乙女的恋革命★ラブレボ!! Portable
+ULJM05659	adventure	# Canvas3 ～七色の奇跡～
+ULJM05670	party	# パチンカーマニアＰ ＣＲ 鉄拳伝タフ
+ULJM05673	adventure	# ソ・ラ・ノ・ヲ・ト 乙女ノ五重奏(クインテット)
+ULJM05674	adventure	# ナルキッソス～もしも明日があるなら～Portable
+ULJM05675	adventure	# シークレットゲーム -KILLER QUEEN- PORTABLE
+ULJM05679	fighting	# Ys vs. Sora no Kiseki: Alternative Saga
+ULJM05680	adventure	# LucianBee's
+ULJM05688	action	# Prince of Persia: Boukyaku no Suna
+ULJM05703	adventure	# Nise no Chigiri
+ULJM05707	puzzle	# 和凱蒂貓一起！方塊衝擊１２３！
+ULJM05742	adventure	# 恋愛番長 命短し、恋せよ乙女！ Love is Power
+ULJM05748	adventure	# Lucian Bee's -EVIL VIOLET-
+ULJM05749	adventure	# Lucian Bee's -JUSTICE YELLOW-
+ULJM05750	adventure	# つよきす2学期 Portable
+ULJM05772	sports	# Pro Yakyuu Spirits 2011
+ULJM05785	rhythm	# Uta no Prince-sama: Amazing Aria
+ULJM05805	party	# Umezawa Yukari no Yasashii Igo
+ULJM05817	adventure	# Uta no Prince-sama: Sweet Serenade
+ULJM05819	adventure	# DEARDROPS DISTORTION
+ULJM05839	adventure	# Gakuen Hetalia Portable
+ULJM05844	action	# Busou Shinki: Battle Masters Mk. 2
+ULJM05847	adventure	# Hanaoni: Koisomeru Koku: Eikyuu no Shirushi
+ULJM05855	rpg	# Final Fantasy IV Complete Collection: Final Fantasy IV & The After Years
+ULJM05866	adventure	# S.Y.K Renshouden Portable
+ULJM05880	action_rpg	# Ragnarok: Hikari to Yami no Koujo
+ULJM05886	rpg	# Gensou Suikoden: Tsumugareshi Hyakunen no Toki
+ULJM05893	adventure	# 日常（宇宙人）
+ULJM05898	sports	# J.League Pro Soccer Club o Tsukurou! 7: Euro Plus
+ULJM05903	action	# Sengoku Basara: Chronicle Heroes
+ULJM05905	adventure	# Uta no Prince-sama: Repeat
+ULJM05910	adventure	# つよきす3学期 Portable
+ULJM05913	adventure	# ヒイロノカケラ-Piece of Future-
+ULJM05915	adventure	# 二世の契り　想い出の先へ
+ULJM05923	rpg	# 7th Dragon 2020
+ULJM05927	adventure	# たんていぶ　THE DETECTIVE CLUB -廃部と絵画と爆弾と-
+ULJM05928	adventure	# たんていぶ　THE DETECTIVE CLUB -失踪と反撃と大団円-
+ULJM05934	adventure	# Senritsu no Stratus
+ULJM05943	adventure	# Gekka Ryouran Romance
+ULJM05948	adventure	# 次の犠牲者をオシラセシマス　-崩壊する世界に死神と-
+ULJM05955	fighting	# Fairy Tail: Zerefu Kakusei
+ULJM05963	adventure	# てとてトライオン！TROPICAL
+ULJM05964	puzzle	# Puyo Puyo!! Puyopuyo 20th Anniversary
+ULJM05976	adventure	# ときめきメモリアル Girl's Side Premium 3
+ULJM05977	rhythm	# Uta no Prince-sama: Music
+ULJM05980	adventure	# エターナル・エチュード Canvas4
+ULJM05989	action	# Kurohyou 2: Ryuu ga Gotoku Ashura-hen
+ULJM05994	adventure	# Phase D 白影の章
+ULJM06014	adventure	# Kannou Mukashi-banashi Portable
+ULJM06018	adventure	# オレは少女漫画家
+ULJM06026	adventure	# Phase D 黒聖の章
+ULJM06031	adventure	# Phase D 朱姫の章
+ULJM06046	adventure	# Elkrone no Atelier: Dear for Otomate
+ULJM06047	adventure	# Hanaoni: Yume no Tsuzuki
+ULJM06052	adventure	# 未来日記　１３人目の日記所有者　ＲＥ：ＷＲＩＴＥ
+ULJM06064	adventure	# ARMEN NOIR portable
+ULJM06071	adventure	# Soukoku no Kusabi: Hiiro no Kakera 3: Ashita e no Tobira
+ULJM06072	adventure	# 蒼黒の楔 緋色の欠片3 明日への扉
+ULJM06078	adventure	# 断罪のマリア　～ラ･カンパネラ～
+ULJM06083	sports	# Jikkyou Powerful Pro Yakyuu 2012
+ULJM06086	shooter	# Strike Witches: Hakugin no Tsubasa
+ULJM06089	adventure	# Juuza Engi: Engetsu Sangokuden
+ULJM06090	adventure	# 十三支演義 ～偃月三国伝～
+ULJM06106	adventure	# 白衣性恋愛症候群リセラピー
+ULJM06111	adventure	# しろくまベルスターズ♪ ハッピー・ホリデーズ！
+ULJM06112	puzzle	# Airou de Puzzle
+ULJM06113	action_rpg	# Nayuta no Kiseki
+ULJM06126	adventure	# Kimikare: Shin Gakki
+ULJM06131	adventure	# L.G.S～新説 封神演義～
+ULJM06135	action_rpg	# UnchainBlades EXXiV
+ULJM06138	adventure	# そらいろ Portable
+ULJM06144	action	# Genroh
+ULJM06153	puzzle	# Nikoli no Sudoku Lite Daisan-shuu
+ULJM06158	strategy	# Taikou Risshiden V
+ULJM06183	adventure	# 君が主で執事が俺で～お仕え日記～ぽーたぶる
+ULJM06185	rhythm	# Uta no Prince-sama: All Star
+ULJM06193	adventure	# Wand of Fortune II FD: Kimi ni Sasageru Epilogue
+ULJM06200	adventure	# Solomon's Ring ～火の章～
+ULJM06206	sports	# Jikkyou Powerful Pro Yakyuu 2012: Ketteiban
+ULJM06225	action	# Kisou Ryouhei Gunhound EX
+ULJM06229	rpg	# 7th Dragon 2020-II
+ULJM06237	adventure	# 乙女的恋革命★ラブレボ!!　100kgからはじまる→恋物語
+ULJM06240	sports	# Pro Yakyuu Spirits 2013
+ULJM06246	adventure	# 空を仰ぎて雲たかく Portable
+ULJM06249	adventure	# デザート・キングダム ポータブル
+ULJM06253	adventure	# リベリオンズ～Secret Game 2nd Stage～
+ULJM06261	adventure	# 夏空のモノローグ portable
+ULJM06265	adventure	# Amnesia Crowd
+ULJM06280	adventure	# Urakata Hakuouki
+ULJM06292	rhythm	# Uta no Prince-sama: Music 2
+ULJM06298	adventure	# O.G.A Onigokko Royal: Hunter wa Field de Koi o Suru
+ULJM06300	adventure	# Toki no Kizuna: Hanamusubi Tsuzuri
+ULJM06301	adventure	# 十鬼の絆 花結綴り
+ULJM06319	sports	# Jikkyou Powerful Pro Yakyuu 2013
+ULJM06322	adventure	# Kin'iro no Corda 3: Full Voice Special
+ULJM06325	adventure	# Jewelic Nightmare
+ULJM06340	adventure	# -8
+ULJM06343	adventure	# Chou no Doku Hana no Kusari: Taishou Tsuya Koi Ibun
+ULJM06344	adventure	# 放課後colorful＊step～うんどうぶ！～
+ULJM06346	adventure	# いざ、出陣！恋戦 第二幕 ～甲斐編～
+ULJM06347	adventure	# いざ、出陣！恋戦 第二幕 ～越後編～
+ULJM06348	sports	# Pro Yakyuu Spirits 2014
+ULJM06349	adventure	# Kin'iro no Corda 3: Another Sky feat. Jinnan
+ULJM06352	adventure	# Shinobi, Koiutsutsu
+ULJM06354	adventure	# Taishou Mebiusline Portable
+ULJM06358	adventure	# Chronostacia
+ULJM06359	adventure	# クロノスタシア
+ULJM06362	adventure	# Kuroyuki-hime: Snow Black
+ULJM06363	adventure	# 放課後colorful＊step～ぶんかぶ！～
+ULJM06372	adventure	# Urakata Hakuouki: Akatsuki no Shirabe
+ULJM06373	adventure	# 裏語 薄桜鬼～暁の調べ～
+ULJM06379	adventure	# Satomi Hakkenden: Hamaji Hime no Ki
+ULJM06381	adventure	# Uta no Prince-sama: All Star After Secret
+ULJM06394	adventure	# 宵夜森ノ姫
+ULJM08020	action	# Shin Sangoku Musou 2nd Evolution
+ULJP00749	shooter	# ACECOMBAT
+ULJS00096	simulation	# SIMPLE2500シリーズPortable!! Vol.9 THE マイ・タクシー!
+ULJS00101	party	# AI Shougi
+ULJS00104	app	# みんなの地図2
+ULJS00110	adventure	# Hayarigami Portable: Keishichou Kaii Jiken File
+ULJS00140	app	# Minna no Chizu 3 (Disc 2)
+ULJS00163	adventure	# 夢想灯籠
+ULJS00182	strategy	# Makai Senki Disgaea 2 Portable
+ULJS00197	adventure	# 西村京太郎トラベルミステリー悪逆の季節
+ULJS00216	adventure	# Amagoushi no Yakata Portable: Ichiyanagi Nagomu, Saisho no Junan
+ULJS00223	action	# Macross Ultimate Frontier
+ULJS00240	fighting	# Mahou Shoujo Lyrical Nanoha A's Portable: The Battle of Aces
+ULJS00243	strategy	# La Pucelle: Ragnarok
+ULJS00247	adventure	# Koori no Haka: Ichiyanagi Nagomu, 3-dome no Junan
+ULJS00257	fighting	# Katekyoo Hitman Reborn! Kizuna no Tag Battle
+ULJS00271	adventure	# ひめひび　続！二学期　ぽーたぶる
+ULJS00272	simulation	# Marriage Royale: Prism Story
+ULJS00277	adventure	# Vitamin Z Revolution
+ULJS00278	adventure	# VitaminZ Revolution
+ULJS00283	party	# We Love JUGGLER
+ULJS00292	rpg	# Hagane no Renkinjutsushi: Yakusoku no Hi e
+ULJS00303	rpg	# Summon Night 3
+ULJS00308	strategy	# Venus & Braves: Majo to Megami to Horobi no Yogen
+ULJS00309	party	# Daito Giken Koushiki Pachi-Slot Simulator: Ossu! Misao, Maguro Densetsu Portable
+ULJS00313	rpg	# Twinkle Crusaders Starlit Brave
+ULJS00325	adventure	# VitaminX Evolution Plus
+ULJS00326	party	# Sengoku Efuda Yuugi: Hototogisu Tairan
+ULJS00334	adventure	# 維新恋華　龍馬外伝　初回生産版
+ULJS00341	adventure	# カエル畑DEつかまえてポータブル
+ULJS00343	adventure	# 探偵オペラ ミルキィホームズ
+ULJS00344	adventure	# 428: Fuusa Sareta Shibuya de
+ULJS00346	adventure	# Vitamin X to Z
+ULJS00347	adventure	# VitaminXtoZ
+ULJS00353	adventure	# Toaru Kagaku no Railgun
+ULJS00355	action	# Gachitora! Abarenbou Kyoushi in High School
+ULJS00375	rpg	# Summon Night 4
+ULJS00378	adventure	# PhotoKano
+ULJS00389	action_rpg	# Toriko: Gourmet Survival
+ULJS00393	action	# Gundam Memories: Tatakai no Kioku
+ULJS00396	adventure	# Storm Lover Natsukoi!!
+ULJS00399	adventure	# Durarara!! 3way Standoff: Alley
+ULJS00413	adventure	# AKB1-48+10: Idol to Guam de Koishitara...
+ULJS00421	party	# Weiss Schwarz Portable: Boost Weiss
+ULJS00423	adventure	# Ao no Exorcist: Genkoku no Labyrinth
+ULJS00434	strategy	# Sangoku-hime: Sangoku Ransei: Haten no Saihai
+ULJS00435	strategy	# 三極姫～三国乱世・覇天の采配～
+ULJS00471	adventure	# VitaminX Detective B6
+ULJS00475	action	# Kidou Senshi Gundam AGE: Universe Accel
+ULJS00485	adventure	# 探偵オペラ　ミルキィホームズ　１．５
+ULJS00488	adventure	# Meitantei Conan: Kako kara no Prelude
+ULJS00498	adventure	# Tiger & Bunny: On-Air Jack!
+ULJS00504	adventure	# STORM LOVER 快!!（初回生産版）
+ULJS00507	adventure	# Bakemonogatari Portable
+ULJS00512	fighting	# Accel World: Kasoku no Chouten
+ULJS00514	simulation	# World Neverland: Nalulu Oukoku Monogatari
+ULJS00518	fighting	# All Kamen Rider: Rider Generation 2
+ULJS00520	adventure	# 探偵オペラ　ミルキィホームズ　２
+ULJS00523	sports	# Kuroko no Baske: Kiseki no Game
+ULJS00532	adventure	# AKB1-149: Ren'ai Sousenkyo (Game Disc)
+ULJS00533	adventure	# AKB1-149: Ren'ai Sousenkyo (Data Install Senyou Disc)
+ULJS00536	strategy	# SD Gundam GGeneration Overworld
+ULJS00544	rhythm	# The Idolmaster Shiny Festa: Honey Sound
+ULJS00545	rhythm	# The Idolmaster Shiny Festa: Groovy Tune
+ULJS00546	rhythm	# The Idolmaster Shiny Festa: Funky Note
+ULJS00547	rpg	# Fushigi no Dungeon: Fuurai no Shiren 4 Plus: Kami no Hitomi to Akuma no Heso
+ULJS00559	party	# Gintama no Sugoroku
+ULJS00560	adventure	# VitaminZ Graduation
+ULJS00564	rpg	# Ultraman All-Star Chronicle
+ULJS00566	adventure	# Sakura-sou no Pet na Kanojo
+ULJS00570	adventure	# STORM LOVER 2nd（初回生産版）
+ULJS00587	adventure	# 楽園男子
+ULJS00592	adventure	# Vitamin R
+ULJS00609	adventure	# Storm Lover Kai!!
+ULJS19027	rpg	# Eiyuu Densetsu Gagharv Trilogy: Akai Shizuku
+ULJS19028	rpg	# Eiyuu Densetsu Gagharv Trilogy: Umi no Oriuta
+ULJS19035	adventure	# Code Geass: Hangyaku no Lelouch: Lost Colors
+ULJS99999	action	# プリニー
+ULKS00069	homebrew	# ウルトラマン Ultraman ORB. �
+ULKS46016	shooter	# Coded Gun
+ULKS46082	app	# Oh's Talk English (Disc 1)
+ULKS46089	strategy	# SDガンダム GGENERATION-PORTABLE
+ULKS46098	app	# JOO&RYU TOEIC LC DISC1
+ULKS46249	sports	# Pro Yagu Spirits 2010
+ULKS46255	sports	# Silhwang Powerful Pro Yagu 2010
+ULKS46270	sports	# Silhwang Powerful Pro Yagu 2011
+ULKS46281	sports	# Pro Yagu Spirits 2012
+ULUS00443	homebrew	# Quake Arena Arcade (HB)
+ULUS10272	app	# Traxxpad: "Portable Studio"
+ULUS10305	party	# Napoleon Dynamite: The Game
+ULUS10324	adventure	# Harvey Birdman: Attorney at Law
+ULUS17008	action_rpg	# Monster Hunter Freedom Unite
+ULUS33333	homebrew	# Tony Hawk's Project Mod
+ULUS99999	homebrew	# PSP Adhoc Messenger (HB)
+UTMG10918	homebrew	# COD:VANGUARD™
