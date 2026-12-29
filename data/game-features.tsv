@@ -1,0 +1,136 @@
+# Game feature flags (lib/gamefeatures.js), per catalogue release. One line per game and feature:
+#   feature <tab> product IDs (space-separated; any IDs of the game, the release(s) they belong to get the flag) <tab> note <tab> source <tab> # title
+# Features: gameshare (Game Sharing: a second PSP downloads the game over ad hoc wifi; not shown yet), installed_data (optional or required
+# install to the memory stick), camera (PSP camera accessory), gps (PSP GPS receiver).
+# Sources: lifewire = lifewire.com/psp-games-with-gameshare-2792549 (2019, "(Demo)" there = only a demo is shared); feature-map =
+# ppsspp.org/docs/development/ppsspp-internals/feature-map/ (2026-12-29). IDs matched to titles by Claude 2026-12-29; correct freely.
+gameshare	ULES00640 ULUS10186		lifewire	# Activision Hits: Remixed
+gameshare	ULUS10404		lifewire	# Air Conflicts: Aces of World War II
+gameshare	UCES00302 UCET00445		lifewire	# Ape Academy 2
+gameshare	UCAS40134 UCJS18016		lifewire	# Ape Escape Racing
+gameshare	ULES01016 ULUS10332		lifewire	# Blokus Portable: Steambot Championship
+gameshare	ULES00469 ULUS10121		lifewire	# Bomberman
+gameshare	ULES00959 ULUS10319		lifewire	# Bomberman Land
+gameshare	ULJM05023		lifewire	# Bomberman Panic Bomber
+gameshare	UCAS40037 ULJS00021 ULUS10161		lifewire	# Bounty Hounds
+gameshare	ULUS10279		lifewire	# Brave Story: New Traveler
+gameshare	ULES00193 ULJM05029		lifewire	# Breath of Fire III
+gameshare	ULAS42019 ULES00125 ULJM05049 ULJM05228 ULKS46027 ULUS10025		lifewire	# Burnout Legends
+gameshare	NPUG70013 UCES01031 UCES01032 UCES01033 UCES01034 UCES01041 UCES01042 UCES01130 UCUS98729		lifewire	# Buzz! Master Quiz
+gameshare	UCES01202		lifewire	# Buzz!: Brain of OZ
+gameshare	UCES01196		lifewire	# Buzz!: Brain of the UK
+gameshare	NPUG80293 UCES01289 UCES01290 UCES01291 UCES01292 UCES01293 UCES01294 UCES01295 UCES01296 UCES01297		lifewire	# Buzz!: Quiz World
+gameshare	UCES01445 UCES01449 UCES01450 UCES01451 UCES01452 UCES01453 UCES01454 UCES01485		lifewire	# Buzz!: The Ultimate Music Quiz
+gameshare	ULES00377 ULUS10134		lifewire	# Capcom Classics Collection Reloaded
+gameshare	ULUS10267		lifewire	# Chameleon (Kameleon)
+gameshare	NPEH00084 NPUH10072		lifewire	# Cladun: This is an RPG (PSN)
+gameshare	ULUS10396		lifewire	# Class of Heroes
+gameshare	NPJH50006 ULES01301		lifewire	# Colin McRae: Dirt 2
+gameshare	ULES00722 ULUS10223		lifewire	# Cube
+gameshare	ULES00722		lifewire	# Cube: 3D Puzzle Mayhem
+gameshare	ULES00740 ULUS10235		lifewire	# Driver 76
+gameshare	ULES00615		lifewire	# DTM Race Driver 3: Challenge
+gameshare	ULUS10289		lifewire	# Dungeon Explorer: Warriors of Ancient Arts
+gameshare	ULES00474 ULUS10146		lifewire	# Eragon
+gameshare	ULES00468 ULJS00054 ULKS46063 ULUS10147 ULUX80220		lifewire	# Every Extend Extra
+gameshare	ULES00335 ULUS10088 ULUX80153		lifewire	# Field Commander
+gameshare	UCES00015 UCKS45013		lifewire	# Fired Up
+gameshare	ULES00207 ULUS10026		lifewire	# Frogger: Helmet Chaos
+gameshare	ULES00754 ULUS10220		lifewire	# Full Auto 2: Battlelines
+gameshare	UCAS40125 UCES00113 UCES00523 UCUS98617 UCUS98689		lifewire	# Gangs of London
+gameshare	ULES00630 ULUS10210		lifewire	# Ghost Rider
+gameshare	NPEG00002 NPUG80090		lifewire	# Go! Puzzle
+gameshare	UCES00152 ULUS10095	demo	lifewire	# Go! Sudoku
+gameshare	NPJH50832 NPJH90338 NPJH90342 ULJS00597		lifewire	# God Eater 2
+gameshare	ULES01519 ULUS10563		lifewire	# Gods Eater Burst
+gameshare	ULES00212 ULES00213		lifewire	# Gottlieb Pinball Classics
+gameshare	ULES01303 ULES01304 ULUS10431		lifewire	# Hannah Montana: Rock Out the Show
+gameshare	ULES00638 ULUS10181		lifewire	# Hard Rock Casino
+gameshare	ULES00210 ULES00214 ULES00215 ULES00216 ULKS46047 ULUS10032		lifewire	# Harry Potter and the Goblet of Fire
+gameshare	ULES00764	demo	lifewire	# Impossible Mission
+gameshare	ULES00379 ULET00391 ULJM05154 ULUS10090		lifewire	# Juiced: Eliminator
+gameshare	ULES00517		lifewire	# Kazook
+gameshare	UCES00279 UCET00278 UCKS45041 UCUS98646	demo	lifewire	# Killzone: Liberation
+gameshare	ULES00914	demo	lifewire	# King of Clubs
+gameshare	UCES00109 UCET00179 UCJS10028 UCUS98647 UCUS98671	demo	lifewire	# Lemmings
+gameshare	UCAS40262 UCES01264 UCET01373 UCJS10107 UCUS98744		lifewire	# LittleBigPlanet
+gameshare	UCAS40063 UCES00304 UCET00357 UCJB98011 UCJS10041 UCKS45020 UCUS98662 UCUS98685	demo	lifewire	# LocoRoco
+gameshare	ULES00553 ULJM05232 ULUS10183	demo	lifewire	# Lumines II
+gameshare	ULES00565 ULES00566 ULJM05202 ULUS10180		lifewire	# M.A.C.H.
+gameshare	UCES00006 UCUS98620		lifewire	# MediEvil: Resurrection
+gameshare	ULES00251 ULUS10068		lifewire	# Mega Man Maverick Hunter X
+gameshare	ULES00466 ULUS10133		lifewire	# Mercury Meltdown
+gameshare	NPJH50045 NPJH90063 NPJH90082 UCUS98919 ULAS42218 ULES01372 ULJM08038 ULUS10509		lifewire	# Metal Gear Solid: Peace Walker
+gameshare	ULAS42087 ULAS42123 ULED90040 ULES00645 ULES01003 ULJM05193 ULJM05227 ULJM05261 ULJM05284 ULJM05285 ULKS46119 ULUS10202 ULUS10290		lifewire	# Metal Gear Solid: Portable Ops
+gameshare	ULAS42123 ULES01003 ULJM05261 ULUS10290		lifewire	# Metal Gear Solid: Portable Ops Plus
+gameshare	UCAS40217 UCES00116 ULUS10035	demo	lifewire	# Namco Museum Battle Collection
+gameshare	ULUS10305		lifewire	# Napoleon Dynamite
+gameshare	ULES01407 ULUS10518		lifewire	# Naruto Shippuden: Ultimate Ninja Heroes 3
+gameshare	ULES00865 ULUS10299 ULUX80298		lifewire	# Naruto Ultimate Ninja Heroes
+gameshare	ULJS00055		lifewire	# Naruto: Narutimate Hero Portable
+gameshare	ULES01088 ULUS10349		lifewire	# Naruto: Ultimate Ninja Heroes 2: Phantom Fortress
+gameshare	UCUS98644	demo	lifewire	# NBA 07
+gameshare	ULAS42031 ULES00196 ULJM05073 ULKS46044 ULUS10036		lifewire	# Need for Speed: Most Wanted 5-1-0
+gameshare	ULES00663 ULES00665 ULUS10187		lifewire	# Over the Hedge: Hammy Goes Nuts!
+gameshare	ULES00260 ULUS10055		lifewire	# Pac-Man World 3
+gameshare	NPJG00010 NPJG90027 UCES01177 UCJS10089 UCJX90028 UCUS98732		lifewire	# Patapon 2
+gameshare	ULES01096		lifewire	# PDC World Championship Darts 2008
+gameshare	ULES00374		lifewire	# Pilot Academy
+gameshare	ULUS10052		lifewire	# Pinball Hall of Fame
+gameshare	ULUS10265		lifewire	# Pinball Hall of Fame: The Williams Collection
+gameshare	UCAS40215 ULES01094 ULUS10359		lifewire	# Pipe Mania
+gameshare	ULES00727 ULUS10252		lifewire	# Pirates of the Caribbean: At World's End
+gameshare	ULES00366 ULUS10111		lifewire	# Pirates of the Caribbean: Dead Man's Chest
+gameshare	ULES00496 ULUS10171	demo	lifewire	# Power Stone Collection
+gameshare	ULUS10120	demo	lifewire	# Puzzle Challenge: Crosswords and More
+gameshare	ULUS10334		lifewire	# Puzzle Guzzle
+gameshare	ULUS10190		lifewire	# Puzzle Scape
+gameshare	ULUS10096		lifewire	# Race Driver 2006
+gameshare	ULES00437 ULJM05055 ULUS10127		lifewire	# Rengoku II: The Stairway to Heaven
+gameshare	ULJM05302 ULUS10311		lifewire	# Sega Rally Revo
+gameshare	UCES00758 UCKS45051 ULJS00098 ULUS10269		lifewire	# Smash Court Tennis 3
+gameshare	UCES00543 UCET00794 UCKS45043 UCUS98645	demo	lifewire	# SOCOM: U.S. Navy SEALs Fireteam Bravo 2
+gameshare	NPHG00032 UCES01242 UCKS45128 UCUS98716		lifewire	# SOCOM: U.S. Navy SEALs Fireteam Bravo 3
+gameshare	ULES00940 ULET00958 ULUS10323		lifewire	# Sonic Rivals 2
+gameshare	ULJM05026	demo	lifewire	# Star Soldier
+gameshare	ULUS10470		lifewire	# Steambot Chronicles Battle Tournament
+gameshare	ULES00639		lifewire	# Super Fruit Fall Deluxe Edition
+gameshare	NPUH10028 ULES00619		lifewire	# Super Pocket Tennis
+gameshare	ULES00816 ULES00817 ULUS10262		lifewire	# Surf's Up
+gameshare	UCED00413 UCES00310 UCUS98641	demo	lifewire	# Syphon Filter: Dark Mirror
+gameshare	UCAS40022 ULJS00020		lifewire	# Taiko no Tatsujin Portable
+gameshare	ULJS00081		lifewire	# Taiko no Tatsujin Portable 2
+gameshare	ULES00473 ULUS10208	demo	lifewire	# Taito Legends Power Up
+gameshare	UCAS40099 UCAS40164 UCED00448 UCES00356 UCET00424 UCKS45027 ULUS10139		lifewire	# Tekken: Dark Resurrection
+gameshare	UCUS98621 ULES00509 ULES00510 ULES00511 ULES00512 ULES00513 ULES00516		lifewire	# The Con
+gameshare	ULES00613		lifewire	# TOCA Race Driver 3 Challenge
+gameshare	UCES00018 UCUS98601		lifewire	# Twisted Metal: Head On
+gameshare	NPEH90004 UCAS40238 ULES01017 ULUS10254		lifewire	# Ultimate Board Game Collection
+gameshare	ULES00614		lifewire	# V8 Supercars 3: Shootout
+gameshare	ULES00256 ULUS10087		lifewire	# Viewtiful Joe: Red Hot Rumble
+gameshare	ULES00873 ULUS10313		lifewire	# Warhammer 40,000: Squad Command
+gameshare	UCAS40179 UCES00465 UCET00713 UCUS98712		lifewire	# Wipeout Pulse
+gameshare	UCAS40012 UCED00017 UCES00001 UCET00001 UCJS10007 UCKS45008 UCUS98612 ULES00229 ULES00230 ULES00231 ULES00232 ULUS10058	demo	lifewire	# Wipeout Pure
+gameshare	ULES00453		lifewire	# World Snooker Challenge 2007
+gameshare	UCED00350 UCES00206	demo	lifewire	# World Tour Soccer 2
+gameshare	UCUS98631 UCUS98676	demo	lifewire	# World Tour Soccer 2006
+gameshare	ULES00268 ULET00317 ULUS10065	demo	lifewire	# Worms: Open Warfare
+gameshare	ULUS10172 ULUX80234		lifewire	# WTF: Work Time Fun
+gameshare	ULES00692		lifewire	# Zendoku
+installed_data	NPJH50045 NPJH90063 NPJH90082 UCUS98919 ULAS42218 ULES01372 ULJM08038 ULUS10509		feature-map	# Metal Gear Solid: Peace Walker
+installed_data	UCAS40295 UCUS98173 ULES01441 ULJM05600 ULUS10505		feature-map	# Kingdom Hearts: Birth by Sleep
+installed_data	ULED01244 ULES01213 ULUS10391 ULUS90003		feature-map	# Monster Hunter Freedom Unite
+installed_data	NPEH90014 NPUH90029 UCAS40274 UCES01229 UCKS45107 ULES01270 ULET01271 ULJM05262 ULUS10437		feature-map	# Dissidia: Final Fantasy
+installed_data	UCAS40329 ULES01505 ULJM05814 ULUS10566		feature-map	# Dissidia 012 Duodecim: Final Fantasy
+installed_data	ULES01523 ULJM05489		feature-map	# Persona 3 Portable
+installed_data	NPJH50443 NPJH50444 ULJM05900 ULJM05901		feature-map	# Final Fantasy Type-0
+installed_data	UCAS40167 ULES01044 ULES01045 ULES01046 ULES01047 ULES01048 ULJM05254 ULJM05275 ULUS10336		feature-map	# Crisis Core: Final Fantasy VII
+installed_data	ULES01218 ULJM05309 ULJM91014 ULUS10410		feature-map	# Phantasy Star Portable
+installed_data	ULES01513 ULJM05798 ULUS10567		feature-map	# The 3rd Birthday
+installed_data	ULES01521 ULUS10560		feature-map	# Final Fantasy IV: The Complete Collection
+installed_data	ULES01215 ULUS10408		feature-map	# Mana Khemia: Student Alliance
+installed_data	UCAS40265 UCES01245 UCJS10100 UCUS90691 UCUS98632		feature-map	# Gran Turismo
+camera	UCES01531		feature-map	# EyePet Adventures
+camera	NPUG98746 UCAS40280 UCES01241 UCES01581 UCUS98746		feature-map	# Invizimals
+gps	UCES00853 UCES00881 UCES00883 UCES00884 UCET00860		feature-map	# Go!Explore
+gps	ULJS00091		feature-map	# Maplus Portable Navi

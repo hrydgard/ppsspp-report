@@ -2241,3 +2241,13 @@ ALTER TABLE game_releases
 	ADD COLUMN publisher varchar(255) NULL DEFAULT NULL COMMENT 'Wikidata P123, comma-separated',
 	ADD COLUMN engine varchar(255) NULL DEFAULT NULL COMMENT 'Wikidata P408 (game engine), comma-separated',
 	ADD KEY category (category);
+
+-- 2026-12-29: feature flags per release (lib/gamefeatures.js, data/game-features.tsv), rewritten by `tools/gamedb features write` and after `build`.
+CREATE TABLE IF NOT EXISTS game_release_features (
+	id_release int(10) unsigned NOT NULL,
+	feature varchar(32) CHARACTER SET ascii NOT NULL COMMENT 'lib/gamefeatures.js FEATURES',
+	note varchar(255) NULL DEFAULT NULL,
+	source varchar(32) CHARACTER SET ascii NOT NULL COMMENT 'where the flag came from: lifewire, feature-map, manual ...',
+	PRIMARY KEY (id_release, feature),
+	KEY feature (feature)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

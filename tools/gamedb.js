@@ -8,6 +8,7 @@
 //   tools/gamedb show <serial|id|text>   a release: serials, kinds, what joined them; text searches titles
 //   tools/gamedb summary            counts by kind and by join source
 //   tools/gamedb links [write]      recompute links (Wikidata, forum threads); without "write" only counts
+//   tools/gamedb features [write]  recompute feature flags from data/game-features.tsv (also after build)
 //   tools/gamedb fetch-wikidata     refresh data/wikidata-psp.json from query.wikidata.org (then links write)
 //   tools/gamedb categories [write] [--unassigned]   recompute categories (data/game-categories.tsv, genres, Wikidata)
 //
@@ -18,6 +19,7 @@ const pool = require('../lib/db');
 const gamedb = require('../lib/gamedb');
 const gamelinks = require('../lib/gamelinks');
 const gamecategories = require('../lib/gamecategories');
+const gamefeatures = require('../lib/gamefeatures');
 
 async function show(arg)
 {
@@ -70,6 +72,13 @@ function printLinks(s, written, review)
 	}
 }
 
+function printFeatures(s, written)
+{
+	console.log(`Features ${written ? 'stored' : '(dry run)'}: ${s.rows} flags from ${s.lines} lines; ${JSON.stringify(s.by_feature)}`);
+	for (const e of s.unmatched)
+		console.log(`  line ${e.line}: no release has ${e.serials.join(' ')} (${e.feature}, ${e.title})`);
+}
+
 function printCategories(s, written, list)
 {
 	console.log(`Categories ${written ? 'stored' : '(dry run)'}: ${s.total} releases; by source ${JSON.stringify(s.by_source)}`);
@@ -98,6 +107,7 @@ async function main()
 		{
 			printLinks(await gamelinks.rebuild(pool, true), true);
 			printCategories(await gamecategories.rebuild(pool, true), true);
+			printFeatures(await gamefeatures.rebuild(pool, true), true);
 		}
 		return;
 	}
@@ -105,6 +115,8 @@ async function main()
 		return printLinks(await gamelinks.rebuild(pool, arg === 'write'), arg === 'write', process.argv.includes('--review'));
 	if (command === 'categories')
 		return printCategories(await gamecategories.rebuild(pool, arg === 'write'), arg === 'write', process.argv.includes('--unassigned'));
+	if (command === 'features')
+		return printFeatures(await gamefeatures.rebuild(pool, arg === 'write'), arg === 'write');
 	if (command === 'fetch-wikidata')
 	{
 		console.log(`${await gamelinks.fetchWikidata()} Wikidata items saved to data/wikidata-psp.json.`);
@@ -122,7 +134,7 @@ async function main()
 		console.log('serials by what joined them: ' + src.map(r => `${r.source} ${r.n}`).join(', '));
 		return;
 	}
-	console.log('Usage: tools/gamedb diff | build | show <serial|id|text> | summary | links [write] [--review] | categories [write] [--unassigned] | fetch-wikidata');
+	console.log('Usage: tools/gamedb diff | build | show <serial|id|text> | summary | links [write] [--review] | categories [write] [--unassigned] | features [write] | fetch-wikidata');
 	process.exitCode = 1;
 }
 
