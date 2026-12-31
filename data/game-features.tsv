@@ -131,6 +131,7 @@ installed_data	ULES01521 ULUS10560		feature-map	# Final Fantasy IV: The Complete
 installed_data	ULES01215 ULUS10408		feature-map	# Mana Khemia: Student Alliance
 installed_data	UCAS40265 UCES01245 UCJS10100 UCUS90691 UCUS98632		feature-map	# Gran Turismo
 camera	UCES01531		feature-map	# EyePet Adventures
-camera	NPUG98746 UCAS40280 UCES01241 UCES01581 UCUS98746		feature-map	# Invizimals
+camera	NPUG98746 UCAS40280 UCES01241 UCUS98746		feature-map	# Invizimals
+camera	UCES01411 UCES01581 UCUS98760		manual	# Invizimals: Shadow Zone (also uses the PSP camera)
 gps	UCES00853 UCES00881 UCES00883 UCES00884 UCET00860		feature-map	# Go!Explore
 gps	ULJS00091		feature-map	# Maplus Portable Navi
