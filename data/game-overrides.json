@@ -1,5 +1,5 @@
 {
- "_doc": "Hand corrections for the game catalogue. kind: serial -> game|demo|minis|ps1|app|unverified|nonstandard. join: [a, b] pairs that are the same release. keep_apart: [a, b] pairs that must not be joined. no_join: serials never joined to anything. title: serial -> display title for its release. alias: name -> serial (names that nothing else matches). join entries may carry a third element: a note. families_reject: [old game_families root, note] families not used for joins.",
+ "_doc": "Hand corrections for the game catalogue. kind: serial -> game|demo|minis|ps1|app|unverified|nonstandard. join: [a, b] pairs that are the same release. keep_apart: [a, b] pairs that must not be joined (optional third element: a note). no_join: serials never joined to anything. title: serial -> display title for its release. alias: name -> serial (names that nothing else matches). join entries may carry a third element: a note. families_reject: [old game_families root, note] families not used for joins.",
  "kind": {
   "ULJM69420": "unverified"
  },
@@ -203,9 +203,30 @@
    "NPHZ00016",
    "NPEZ00094",
    "Yummy Yummy Cooking Jam minis"
+  ],
+  [
+   "UCJS10102",
+   "NPJG00035",
+   "SOCOM: U.S. Navy SEALs Portable (JP UMD + PSN) = Fireteam Bravo 3; Japan released it unnumbered (owner, 2027-01-02)"
+  ],
+  [
+   "NPJG00120",
+   "UCUS98737",
+   "God of War: Kotan no Kokuin (JP PSN) = Ghost of Sparta (owner, 2027-01-02)"
   ]
  ],
- "keep_apart": [],
+ "keep_apart": [
+  [
+   "UCJS10102",
+   "UCUS98615",
+   "aemu crosslinks the JP SOCOM Portable to Fireteam Bravo 1; it is Fireteam Bravo 3"
+  ],
+  [
+   "NPJG00120",
+   "UCUS98653",
+   "GameFAQs lists NPJG00120 on the Chains of Olympus page; it is Ghost of Sparta"
+  ]
+ ],
  "no_join": [],
  "title": {
   "ULES00040": "TOCA Race Driver 2",
